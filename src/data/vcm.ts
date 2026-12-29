@@ -705,6 +705,12 @@ export const TEAM: TeamMember[] = [
     bio: "She doesn't just manage feeds—she engineers virality. Every post has a purpose.",
     image: "/images/team/ritika.png",
   },
+  {
+    name: "Gajanan Bhakde",
+    role: "Full Stack & AI Automation Developer",
+    bio: "Builds scalable web applications and intelligent AI automation workflows that power modern digital growth systems.",
+    image: "/images/team/gajanan.jpg",
+  },
 ];
 
 export const TESTIMONIALS = [
