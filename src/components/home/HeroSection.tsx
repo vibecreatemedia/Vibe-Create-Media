@@ -1,0 +1,323 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Layers, Play, Sparkles, TrendingUp, Video, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+
+interface HeroVideo {
+  src: string;
+  label: string;
+  title: string;
+}
+
+const HERO_VIDEOS = {
+  ugc: {
+    src: "/images/Videos/hero-ugc-film.mp4",
+    label: "Campaign Storytelling",
+    title: "UGC & Brand Films That Convert",
+  },
+  social: {
+    src: "/images/Videos/hero-social-campaign.mp4",
+    label: "Social Campaigns",
+    title: "Scroll-Stopping Creative",
+  },
+} as const;
+
+export function HeroSection() {
+  const [activeVideo, setActiveVideo] = useState<HeroVideo | null>(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeVideo]);
+
+  return (
+    <section className="relative overflow-hidden bg-[#101114] pt-28 pb-20 lg:pt-36 lg:pb-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-44 right-0 h-[520px] w-[520px] rounded-full bg-[#FF693D]/14 blur-[150px]"
+      />
+
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/5 px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-[#A5A5AD]"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#FF693D]" />
+              Strategy · Creativity · Technology · Growth
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08 }}
+              className="mt-7 font-display text-4xl font-bold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.15rem]"
+            >
+              WE TURN AMBITION INTO{" "}
+              <span className="text-[#FF693D]">DIGITAL GROWTH.</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.16 }}
+              className="mt-6 max-w-xl text-base leading-relaxed text-[#A5A5AD] sm:text-lg"
+            >
+              We build powerful brands, create compelling content, and engineer digital growth
+              systems that help ambitious businesses stand out and scale.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.24 }}
+              className="mt-9 flex flex-wrap items-center gap-4"
+            >
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FF693D] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#FF7E57]"
+              >
+                Start Your Project
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+              <Link
+                href="/case-studies"
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/18 bg-white/5 px-7 py-4 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10"
+              >
+                Explore Our Work
+              </Link>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.34 }}
+              className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-xs font-mono uppercase tracking-wider text-[#A5A5AD]"
+            >
+              <span>94% Client Retention</span>
+              <span className="text-white/20">/</span>
+              <span>4x UGC Ad Outperformance</span>
+              <span className="text-white/20">/</span>
+              <span>Full-Stack Growth Partner</span>
+            </motion.div>
+          </div>
+
+          {/* Creative Campaign Showcase Collage */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14 }}
+            className="lg:col-span-6"
+          >
+            <div className="relative grid grid-cols-12 gap-4">
+              {/* Primary Campaign Production Card */}
+              <div className="col-span-7 space-y-4">
+                <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/12 bg-[#191A1F]">
+                  <video
+                    src="/images/Videos/hero-ugc-film.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="Vibe Create Media UGC & Brand Film Showcase"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101114] via-[#101114]/25 to-transparent" />
+
+                  <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#101114]/80 px-3 py-1 backdrop-blur-md">
+                    <Video className="h-3.5 w-3.5 text-[#FF693D]" />
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-white">
+                      Content Production
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-[#FF693D]">
+                        Campaign Storytelling
+                      </p>
+                      <p className="mt-1 font-display text-base font-bold text-white sm:text-lg">
+                        UGC &amp; Brand Films That Convert
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideo(HERO_VIDEOS.ugc)}
+                      aria-label="Play UGC & Brand Film with sound"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF693D] text-white transition hover:scale-105 hover:bg-[#FF7E57]"
+                    >
+                      <Play className="h-4 w-4 fill-current ml-0.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Creative Strategy Strip */}
+                <div className="rounded-2xl border border-white/12 bg-[#191A1F] p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF693D]/15 text-[#FF693D]">
+                        <TrendingUp className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="font-display text-sm font-bold text-white">
+                          Performance &amp; Strategy
+                        </p>
+                        <p className="text-[11px] text-[#A5A5AD]">
+                          Meta Ads · Funnels · Attribution
+                        </p>
+                      </div>
+                    </div>
+                    <Link
+                      href="/services/performance-marketing"
+                      aria-label="Explore Performance Marketing"
+                      className="text-[#FF693D] hover:translate-x-0.5 transition-transform"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Secondary Stacked Campaign Tiles */}
+              <div className="col-span-5 flex flex-col gap-4 pt-6">
+                <div className="rounded-2xl border border-white/12 bg-[#191A1F] p-4">
+                  <div className="flex items-center gap-2 text-[#FF693D]">
+                    <Layers className="h-4 w-4" />
+                    <span className="font-mono text-[10px] uppercase tracking-widest">
+                      Brand Identity
+                    </span>
+                  </div>
+                  <p className="mt-2 font-display text-sm font-bold text-white leading-snug">
+                    Positioning &amp; Visual Systems
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#A5A5AD]">
+                    Built to command category authority.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(HERO_VIDEOS.social)}
+                  aria-label="Play Social Campaigns video with sound"
+                  className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/12 bg-[#191A1F] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF693D]"
+                >
+                  <video
+                    src={HERO_VIDEOS.social.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="Social Media Campaign & Scroll-Stopping Creative video"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101114]/90 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FF693D] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
+                      <Sparkles className="h-3 w-3" />
+                      Social Campaigns
+                    </span>
+                    <p className="mt-1.5 font-display text-sm font-bold text-white">
+                      Scroll-Stopping Creative
+                    </p>
+                  </div>
+                </button>
+
+                <Link
+                  href="/case-studies"
+                  className="group flex items-center justify-between rounded-2xl border border-white/12 bg-[#191A1F] px-4 py-3.5 transition hover:border-[#FF693D]/60"
+                >
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#A5A5AD]">
+                      Selected Work
+                    </p>
+                    <p className="font-display text-sm font-bold text-white group-hover:text-[#FF693D] transition-colors">
+                      5 Client Stories
+                    </p>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-[#FF693D]" />
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {activeVideo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeVideo.title}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+            onClick={() => setActiveVideo(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/15 bg-[#191A1F] p-4 shadow-2xl"
+            >
+              <div className="flex items-center justify-between pb-3">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#FF693D]">
+                    {activeVideo.label}
+                  </p>
+                  <p className="font-display text-base font-bold text-white">
+                    {activeVideo.title}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  aria-label="Close video preview"
+                  className="rounded-lg border border-white/15 p-2 text-white transition hover:bg-white/10"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <video
+                src={activeVideo.src}
+                controls
+                autoPlay
+                playsInline
+                className="max-h-[75vh] w-full rounded-xl bg-black object-contain"
+              />
+              <div className="mt-3 flex justify-end">
+                <Link
+                  href="/ugc"
+                  onClick={() => setActiveVideo(null)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF693D] hover:underline"
+                >
+                  Explore UGC Video Lab
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
