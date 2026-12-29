@@ -70,9 +70,27 @@ export default async function CaseStudyDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/12 bg-[#191A1F]">
-                <Image src={cs.coverImage} alt={cs.client} fill className="object-cover" />
-              </div>
+              {cs.gallery && cs.gallery.length > 1 ? (
+                <div className="grid grid-cols-3 gap-3 rounded-2xl border border-white/12 bg-[#191A1F] p-3.5">
+                  {cs.gallery.map((img) => (
+                    <div
+                      key={img.src}
+                      className="relative aspect-[4/5] overflow-hidden rounded-xl border border-white/10 bg-[#101114]"
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/12 bg-[#191A1F]">
+                  <Image src={cs.coverImage} alt={cs.client} fill className="object-cover" />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -107,6 +125,35 @@ export default async function CaseStudyDetailPage({
               </ul>
             </div>
           </div>
+
+          {cs.gallery && cs.gallery.length > 0 && (
+            <div className="mt-16">
+              <p className="font-mono text-xs uppercase tracking-widest text-[#FF693D]">
+                Campaign Creatives
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-bold text-[#171717] sm:text-3xl">
+                Featured Social &amp; Promotional Designs
+              </h2>
+              <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {cs.gallery.map((img) => (
+                  <div
+                    key={img.src}
+                    className="overflow-hidden rounded-2xl border border-[#171717]/10 bg-white p-3 shadow-sm"
+                  >
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#101114]">
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                    <p className="mt-3 px-1 text-xs font-medium text-[#5A5A62]">{img.alt}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="mt-16">
             <h2 className="font-display text-2xl font-bold text-[#171717]">

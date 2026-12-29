@@ -38,12 +38,30 @@ export default function CaseStudiesPage() {
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#171717]/10 bg-white"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#191A1F]">
-                  <Image
-                    src={cs.coverImage}
-                    alt={`${cs.client} — ${cs.industry}`}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  {cs.gallery && cs.gallery.length > 1 ? (
+                    <div className="grid h-full w-full grid-cols-3 gap-2.5 p-3">
+                      {cs.gallery.map((img) => (
+                        <div
+                          key={img.src}
+                          className="relative h-full w-full overflow-hidden rounded-lg border border-white/10 bg-[#101114]"
+                        >
+                          <Image
+                            src={img.src}
+                            alt={img.alt}
+                            fill
+                            className="object-contain transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <Image
+                      src={cs.coverImage}
+                      alt={`${cs.client} — ${cs.industry}`}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
                   <div>

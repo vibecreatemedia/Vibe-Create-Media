@@ -354,6 +354,7 @@ export interface CaseStudy {
   approach: string;
   deliverables: string[];
   coverImage: string;
+  gallery?: { src: string; alt: string }[];
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -372,7 +373,21 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Google Ads",
       "Social Media Marketing",
     ],
-    coverImage: "/images/ugc/ugc-cover-3.jpg",
+    coverImage: "/images/campaigns/sarovar-new-year-2027.jpg",
+    gallery: [
+      {
+        src: "/images/campaigns/sarovar-new-year-2027.jpg",
+        alt: "Grand Sarovar Portico Latur — Family Fun New Year Event 2027 campaign creative",
+      },
+      {
+        src: "/images/campaigns/technosoft-data-analysis.jpg",
+        alt: "Technosoft Digital Space — Data Analysis Internship campaign creative",
+      },
+      {
+        src: "/images/campaigns/technosoft-new-year-2027.jpg",
+        alt: "Technosoft Digital Space — Happy New Year 2027 campaign creative",
+      },
+    ],
   },
   {
     slug: "andaman-bliss",

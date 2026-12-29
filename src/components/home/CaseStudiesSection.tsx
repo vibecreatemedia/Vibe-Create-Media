@@ -42,12 +42,30 @@ export function CaseStudiesSection() {
                   i === 0 ? "md:col-span-6 min-h-[260px] md:min-h-[340px]" : "aspect-[16/10]"
                 }`}
               >
-                <Image
-                  src={cs.coverImage}
-                  alt={`${cs.client} — ${cs.industry}`}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                {cs.gallery && cs.gallery.length > 1 ? (
+                  <div className="grid h-full w-full grid-cols-3 gap-2.5 p-3">
+                    {cs.gallery.map((img) => (
+                      <div
+                        key={img.src}
+                        className="relative aspect-[4/5] w-full self-center overflow-hidden rounded-lg border border-white/10 bg-[#101114]"
+                      >
+                        <Image
+                          src={img.src}
+                          alt={img.alt}
+                          fill
+                          className="object-contain transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <Image
+                    src={cs.coverImage}
+                    alt={`${cs.client} — ${cs.industry}`}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
               </div>
 
               <div
