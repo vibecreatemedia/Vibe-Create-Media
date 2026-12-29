@@ -711,6 +711,12 @@ export const TEAM: TeamMember[] = [
     bio: "Builds scalable web applications and intelligent AI automation workflows that power modern digital growth systems.",
     image: "/images/team/gajanan.jpg",
   },
+  {
+    name: "Anisha Rubde",
+    role: "Web Developer",
+    bio: "Crafts fast, responsive web experiences with clean code and conversion-focused engineering.",
+    image: "/images/team/anisha.jpg",
+  },
 ];
 
 export const TESTIMONIALS = [
