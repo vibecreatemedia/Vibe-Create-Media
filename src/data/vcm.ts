@@ -169,6 +169,17 @@ export const SERVICES: ServiceItem[] = [
       "Conversion-ready articles and lead magnets",
       "Consistent publishing rhythm aligned with sales cycles",
     ],
+    showcaseImage: {
+      src: "/images/services/content-marketing-overview.jpg",
+      alt: "Vibe Create Media Content Marketing system covering SEO Content Strategy, Blog & Article Writing, Content Calendar Management, and Lead Magnet Creation",
+      eyebrow: "Content Engine Overview",
+      heading: "Create. Rank. Grow.",
+      description:
+        "SEO content strategy, blog and article writing, editorial calendar management, and lead magnet creation—built to compound organic authority and inbound leads.",
+      badgeLabel: "VCM · Content Marketing System",
+      ctaLabel: "Start Creating Impact",
+      aspectClass: "aspect-[3/2]",
+    },
   },
   {
     slug: "social-media-marketing",
