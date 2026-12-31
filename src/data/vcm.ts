@@ -201,6 +201,17 @@ export const SERVICES: ServiceItem[] = [
       "Active community engagement and brand voice consistency",
       "Clear alignment between organic reach and business goals",
     ],
+    showcaseImage: {
+      src: "/images/services/social-media-marketing-overview.jpg",
+      alt: "Vibe Create Media Social Media Marketing system covering Platform Strategy, Content Creation & Scheduling, Community Management, and Social Listening",
+      eyebrow: "Social Growth Overview",
+      heading: "Plan. Engage. Grow.",
+      description:
+        "Platform strategy, consistent content creation and scheduling, community management, and social listening—built to turn attention into loyal brand demand.",
+      badgeLabel: "VCM · Social Media Marketing System",
+      ctaLabel: "Grow Your Social Presence",
+      aspectClass: "aspect-[3/2]",
+    },
   },
   {
     slug: "website-development",
