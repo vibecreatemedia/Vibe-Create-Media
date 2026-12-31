@@ -331,6 +331,17 @@ export const SERVICES: ServiceItem[] = [
       "Hypothesis-driven A/B creative testing sprints",
       "Faster winner discovery to sustain scaling budgets",
     ],
+    showcaseImage: {
+      src: "/images/services/meta-ads-creatives-overview.jpg",
+      alt: "Vibe Create Media Meta Ads Creatives system covering Creative Strategy, Ad Design & Copy, A/B Testing, and Dynamic Creative Optimization",
+      eyebrow: "Creative Testing Overview",
+      heading: "Strategy. Creativity. Conversions.",
+      description:
+        "Creative strategy, persuasive ad design and copy, structured A/B testing, and dynamic creative optimization—built to keep ad fatigue low and acquisition efficiency high.",
+      badgeLabel: "VCM · Meta Ads Creatives System",
+      ctaLabel: "Create High-Performing Ads",
+      aspectClass: "aspect-[3/2]",
+    },
   },
   {
     slug: "whatsapp-automation",
