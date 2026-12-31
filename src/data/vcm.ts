@@ -363,6 +363,17 @@ export const SERVICES: ServiceItem[] = [
       "Higher lead-to-call conversion without manual chasing",
       "Seamless handoff between automated triage and human closers",
     ],
+    showcaseImage: {
+      src: "/images/services/whatsapp-automation-overview.jpg",
+      alt: "Vibe Create Media WhatsApp Automation system covering Automated Lead Qualification Flows, 24/7 Instant Inquiry Responses, CRM & Webhook Integration, and Broadcast & Retention Sequences",
+      eyebrow: "Automation Workflow Overview",
+      heading: "Respond Instantly. Convert 24/7.",
+      description:
+        "Automated lead qualification flows, instant 24/7 inquiry responses, CRM and webhook integrations, and broadcast retention sequences—built to turn WhatsApp chats into qualified pipeline.",
+      badgeLabel: "VCM · WhatsApp Automation System",
+      ctaLabel: "Automate Your WhatsApp",
+      aspectClass: "aspect-[3/2]",
+    },
   },
 ];
 
