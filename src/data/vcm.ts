@@ -299,6 +299,17 @@ export const SERVICES: ServiceItem[] = [
       "Cohesive motion typography and color treatment",
       "Platform-ready exports in vertical and widescreen ratios",
     ],
+    showcaseImage: {
+      src: "/images/services/video-editing-production-overview.jpg",
+      alt: "Vibe Create Media Video Editing & Production pipeline covering Professional Video Editing, Motion Graphics, Color Grading, and Sound Design",
+      eyebrow: "Production Pipeline Overview",
+      heading: "Edit. Enhance. Inspire.",
+      description:
+        "Professional video editing, motion graphics, cinematic color grading, and crisp sound design—crafted for reels, YouTube, brand films, and paid campaigns.",
+      badgeLabel: "VCM · Video Editing & Production",
+      ctaLabel: "Create Impactful Videos",
+      aspectClass: "aspect-[3/2]",
+    },
   },
   {
     slug: "meta-ads-creatives",
