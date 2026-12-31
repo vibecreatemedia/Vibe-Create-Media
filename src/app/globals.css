@@ -66,11 +66,62 @@ h4,
   animation-play-state: paused;
 }
 
+/* Social Vibe Trail Custom Cursor */
+.vcm-cursor-active,
+.vcm-cursor-active * {
+  cursor: none !important;
+}
+
+.vcm-cursor-active input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.vcm-cursor-active textarea,
+.vcm-cursor-active select,
+.vcm-cursor-active [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.vcm-cursor-active select {
+  cursor: pointer !important;
+}
+
+.vcm-cursor-ring {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  transition:
+    width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    opacity 0.2s ease;
+}
+
+.vcm-cursor-dot {
+  box-shadow: 0 0 10px rgba(255, 105, 61, 0.55);
+  transition: opacity 0.16s ease;
+}
+
+.vcm-social-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.32));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-marquee {
     animation: none;
+  }
+  .vcm-cursor-layer {
+    display: none !important;
   }
 }

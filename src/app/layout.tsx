@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 import { VibeyAssistant } from "@/components/VibeyAssistant";
+import { SocialVibeCursor } from "@/components/SocialVibeCursor";
 import { SITE } from "@/data/vcm";
 
 const inter = Inter({
@@ -75,6 +76,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <VibeyAssistant />
+          <SocialVibeCursor />
         </MotionProvider>
       </body>
     </html>
