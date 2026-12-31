@@ -14,6 +14,7 @@ interface ServiceImageShowcaseProps {
   description: string;
   badgeLabel: string;
   ctaLabel: string;
+  aspectClass?: string;
 }
 
 export function ServiceImageShowcase({
@@ -24,6 +25,7 @@ export function ServiceImageShowcase({
   description,
   badgeLabel,
   ctaLabel,
+  aspectClass = "aspect-[3/2]",
 }: ServiceImageShowcaseProps) {
   const [expanded, setExpanded] = useState(false);
 
@@ -90,7 +92,7 @@ export function ServiceImageShowcase({
               aria-label={`Expand ${badgeLabel}`}
               className="group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF693D]"
             >
-              <div className="relative aspect-[3/2] w-full">
+              <div className={`relative ${aspectClass} w-full`}>
                 <Image
                   src={src}
                   alt={alt}
@@ -138,7 +140,7 @@ export function ServiceImageShowcase({
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="relative aspect-[3/2] max-h-[82vh] w-full overflow-hidden rounded-xl bg-white">
+              <div className={`relative ${aspectClass} max-h-[82vh] w-full overflow-hidden rounded-xl bg-white`}>
                 <Image
                   src={src}
                   alt={alt}

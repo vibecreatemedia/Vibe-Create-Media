@@ -60,6 +60,7 @@ export interface ServiceItem {
     description: string;
     badgeLabel: string;
     ctaLabel: string;
+    aspectClass?: string;
   };
 }
 
@@ -115,6 +116,17 @@ export const SERVICES: ServiceItem[] = [
       "Consistent typography, color, and messaging system",
       "Actionable brand guidelines for internal and agency teams",
     ],
+    showcaseImage: {
+      src: "/images/services/branding-identity-overview.jpg",
+      alt: "Vibe Create Media Branding & Identity system covering Brand Strategy & Positioning, Visual Identity Design, Brand Voice & Messaging, and Brand Guidelines",
+      eyebrow: "Brand System Overview",
+      heading: "Stronger Brand. Bigger Impact.",
+      description:
+        "Strategic positioning, distinctive visual identity, cohesive brand voice, and comprehensive guidelines—built to command trust across every touchpoint.",
+      badgeLabel: "VCM · Branding & Identity System",
+      ctaLabel: "Build Your Brand",
+      aspectClass: "aspect-[16/9]",
+    },
   },
   {
     slug: "ugc-video-creation",
