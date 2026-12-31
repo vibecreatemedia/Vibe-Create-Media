@@ -267,6 +267,17 @@ export const SERVICES: ServiceItem[] = [
       "New revenue channel validation without bloated overhead",
       "Commercial positioning tailored to decision-makers",
     ],
+    showcaseImage: {
+      src: "/images/services/business-development-overview.jpg",
+      alt: "Vibe Create Media Business Development system covering Growth Strategy, Partnership Development, Market Expansion, and Revenue Channel Identification",
+      eyebrow: "Expansion Strategy Overview",
+      heading: "Plan. Strategize. Expand.",
+      description:
+        "Growth strategy, partnership development, market expansion, and revenue channel identification—built to unlock scalable B2B and distribution opportunities.",
+      badgeLabel: "VCM · Business Development System",
+      ctaLabel: "Unlock New Growth Opportunities",
+      aspectClass: "aspect-[3/2]",
+    },
   },
   {
     slug: "video-editing-production",
