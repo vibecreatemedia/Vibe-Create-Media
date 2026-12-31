@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SERVICES } from "@/data/vcm";
 import { ContactForm } from "@/components/ContactForm";
+import { ServiceVideoShowcase } from "@/components/ServiceVideoShowcase";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -99,7 +100,11 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="bg-[#F6F5F2] py-20 text-[#171717]">
+      {service.showcaseVideo && (
+        <ServiceVideoShowcase {...service.showcaseVideo} />
+      )}
+
+      <section id="service-inquiry" className="bg-[#F6F5F2] py-20 text-[#171717]">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">

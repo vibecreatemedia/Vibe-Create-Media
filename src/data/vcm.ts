@@ -44,6 +44,14 @@ export interface ServiceItem {
   timeline: string;
   idealFor: string;
   outcomes: string[];
+  showcaseVideo?: {
+    src: string;
+    eyebrow: string;
+    heading: string;
+    description: string;
+    highlights: string[];
+    badgeLabel: string;
+  };
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -172,6 +180,19 @@ export const SERVICES: ServiceItem[] = [
       "Clean semantic HTML, metadata, and technical SEO foundations",
       "Fast load times engineered for Core Web Vitals",
     ],
+    showcaseVideo: {
+      src: "/images/Videos/website-dev-ad.mp4",
+      eyebrow: "Watch In Action",
+      heading: "See How We Turn Websites Into Revenue Engines.",
+      description:
+        "From sharp visual hierarchy to fast mobile performance, watch how our website development approach helps businesses stand out, earn instant trust, and convert visitors into inquiries.",
+      highlights: [
+        "Fast, mobile-first architecture tailored to your brand",
+        "Conversion-focused layouts built for leads & sales",
+        "SEO-ready structure with smooth interactive polish",
+      ],
+      badgeLabel: "VCM · Website Development Film",
+    },
   },
   {
     slug: "business-development",
