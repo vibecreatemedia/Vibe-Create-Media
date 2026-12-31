@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const SESSION_KEY = "vcm_intro_seen";
+const FORCE_KEY = "vcm_intro_force";
 const TAGLINE_ITEMS = ["CREATIVES", "ADS", "SOCIAL MEDIA", "MARKETING"];
 
 // Fixed deterministic positions for restrained golden particles (no hydration mismatch)
@@ -64,19 +65,45 @@ export function IntroAnimation() {
   }, []);
 
   useEffect(() => {
+    // Detect strong/hard refresh shortcuts (Ctrl+Shift+R, Cmd/Win+Shift+R, Ctrl+F5, Shift+F5)
+    // and arm a one-time replay before the browser reloads the page.
+    const onHardRefreshKey = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      const isHardReload =
+        (key === "r" && e.shiftKey && (e.ctrlKey || e.metaKey)) ||
+        (e.key === "F5" && (e.ctrlKey || e.shiftKey));
+
+      if (isHardReload) {
+        try {
+          window.sessionStorage.setItem(FORCE_KEY, "1");
+          window.sessionStorage.removeItem(SESSION_KEY);
+        } catch {
+          // Ignore storage access errors in restricted browsing modes
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onHardRefreshKey, { capture: true });
+
     const startFrame = window.requestAnimationFrame(() => {
       let alreadySeen = false;
+      let forceReplay = false;
       try {
+        forceReplay = window.sessionStorage.getItem(FORCE_KEY) === "1";
+        if (forceReplay) {
+          window.sessionStorage.removeItem(FORCE_KEY);
+        }
         alreadySeen = window.sessionStorage.getItem(SESSION_KEY) === "1";
       } catch {
         alreadySeen = false;
+        forceReplay = false;
       }
 
       const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
 
-      if (alreadySeen || prefersReducedMotion) {
+      if ((!forceReplay && alreadySeen) || prefersReducedMotion) {
         setPhase("done");
         return;
       }
@@ -90,6 +117,7 @@ export function IntroAnimation() {
     });
 
     return () => {
+      window.removeEventListener("keydown", onHardRefreshKey, { capture: true });
       window.cancelAnimationFrame(startFrame);
       timersRef.current.forEach((id) => window.clearTimeout(id));
       timersRef.current = [];
