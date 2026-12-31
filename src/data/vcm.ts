@@ -106,17 +106,6 @@ export const SERVICES: ServiceItem[] = [
       "Consistent typography, color, and messaging system",
       "Actionable brand guidelines for internal and agency teams",
     ],
-    showcaseImage: {
-      src: "/images/services/branding-identity-overview.jpg",
-      alt: "Vibe Create Media Branding & Identity system covering Brand Strategy & Positioning, Visual Identity Design, Brand Voice & Messaging, and Brand Guidelines",
-      eyebrow: "Brand System Overview",
-      heading: "Stronger Brand. Bigger Impact.",
-      description:
-        "Strategic positioning, distinctive visual identity, cohesive brand voice, and comprehensive guidelines—built to command trust across every touchpoint.",
-      badgeLabel: "VCM · Branding & Identity System",
-      ctaLabel: "Build Your Brand",
-      aspectClass: "aspect-[16/9]",
-    },
   },
   {
     slug: "ugc-video-creation",
@@ -159,17 +148,6 @@ export const SERVICES: ServiceItem[] = [
       "Conversion-ready articles and lead magnets",
       "Consistent publishing rhythm aligned with sales cycles",
     ],
-    showcaseImage: {
-      src: "/images/services/content-marketing-overview.jpg",
-      alt: "Vibe Create Media Content Marketing system covering SEO Content Strategy, Blog & Article Writing, Content Calendar Management, and Lead Magnet Creation",
-      eyebrow: "Content Engine Overview",
-      heading: "Create. Rank. Grow.",
-      description:
-        "SEO content strategy, blog and article writing, editorial calendar management, and lead magnet creation—built to compound organic authority and inbound leads.",
-      badgeLabel: "VCM · Content Marketing System",
-      ctaLabel: "Start Creating Impact",
-      aspectClass: "aspect-[3/2]",
-    },
   },
   {
     slug: "social-media-marketing",
@@ -191,17 +169,6 @@ export const SERVICES: ServiceItem[] = [
       "Active community engagement and brand voice consistency",
       "Clear alignment between organic reach and business goals",
     ],
-    showcaseImage: {
-      src: "/images/services/social-media-marketing-overview.jpg",
-      alt: "Vibe Create Media Social Media Marketing system covering Platform Strategy, Content Creation & Scheduling, Community Management, and Social Listening",
-      eyebrow: "Social Growth Overview",
-      heading: "Plan. Engage. Grow.",
-      description:
-        "Platform strategy, consistent content creation and scheduling, community management, and social listening—built to turn attention into loyal brand demand.",
-      badgeLabel: "VCM · Social Media Marketing System",
-      ctaLabel: "Grow Your Social Presence",
-      aspectClass: "aspect-[3/2]",
-    },
   },
   {
     slug: "website-development",
@@ -257,17 +224,6 @@ export const SERVICES: ServiceItem[] = [
       "New revenue channel validation without bloated overhead",
       "Commercial positioning tailored to decision-makers",
     ],
-    showcaseImage: {
-      src: "/images/services/business-development-overview.jpg",
-      alt: "Vibe Create Media Business Development system covering Growth Strategy, Partnership Development, Market Expansion, and Revenue Channel Identification",
-      eyebrow: "Expansion Strategy Overview",
-      heading: "Plan. Strategize. Expand.",
-      description:
-        "Growth strategy, partnership development, market expansion, and revenue channel identification—built to unlock scalable B2B and distribution opportunities.",
-      badgeLabel: "VCM · Business Development System",
-      ctaLabel: "Unlock New Growth Opportunities",
-      aspectClass: "aspect-[3/2]",
-    },
   },
   {
     slug: "video-editing-production",
@@ -289,17 +245,6 @@ export const SERVICES: ServiceItem[] = [
       "Cohesive motion typography and color treatment",
       "Platform-ready exports in vertical and widescreen ratios",
     ],
-    showcaseImage: {
-      src: "/images/services/video-editing-production-overview.jpg",
-      alt: "Vibe Create Media Video Editing & Production pipeline covering Professional Video Editing, Motion Graphics, Color Grading, and Sound Design",
-      eyebrow: "Production Pipeline Overview",
-      heading: "Edit. Enhance. Inspire.",
-      description:
-        "Professional video editing, motion graphics, cinematic color grading, and crisp sound design—crafted for reels, YouTube, brand films, and paid campaigns.",
-      badgeLabel: "VCM · Video Editing & Production",
-      ctaLabel: "Create Impactful Videos",
-      aspectClass: "aspect-[3/2]",
-    },
   },
   {
     slug: "meta-ads-creatives",
@@ -321,17 +266,6 @@ export const SERVICES: ServiceItem[] = [
       "Hypothesis-driven A/B creative testing sprints",
       "Faster winner discovery to sustain scaling budgets",
     ],
-    showcaseImage: {
-      src: "/images/services/meta-ads-creatives-overview.jpg",
-      alt: "Vibe Create Media Meta Ads Creatives system covering Creative Strategy, Ad Design & Copy, A/B Testing, and Dynamic Creative Optimization",
-      eyebrow: "Creative Testing Overview",
-      heading: "Strategy. Creativity. Conversions.",
-      description:
-        "Creative strategy, persuasive ad design and copy, structured A/B testing, and dynamic creative optimization—built to keep ad fatigue low and acquisition efficiency high.",
-      badgeLabel: "VCM · Meta Ads Creatives System",
-      ctaLabel: "Create High-Performing Ads",
-      aspectClass: "aspect-[3/2]",
-    },
   },
   {
     slug: "whatsapp-automation",
@@ -353,17 +287,6 @@ export const SERVICES: ServiceItem[] = [
       "Higher lead-to-call conversion without manual chasing",
       "Seamless handoff between automated triage and human closers",
     ],
-    showcaseImage: {
-      src: "/images/services/whatsapp-automation-overview.jpg",
-      alt: "Vibe Create Media WhatsApp Automation system covering Automated Lead Qualification Flows, 24/7 Instant Inquiry Responses, CRM & Webhook Integration, and Broadcast & Retention Sequences",
-      eyebrow: "Automation Workflow Overview",
-      heading: "Respond Instantly. Convert 24/7.",
-      description:
-        "Automated lead qualification flows, instant 24/7 inquiry responses, CRM and webhook integrations, and broadcast retention sequences—built to turn WhatsApp chats into qualified pipeline.",
-      badgeLabel: "VCM · WhatsApp Automation System",
-      ctaLabel: "Automate Your WhatsApp",
-      aspectClass: "aspect-[3/2]",
-    },
   },
 ];
 
