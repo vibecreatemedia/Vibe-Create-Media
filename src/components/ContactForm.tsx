@@ -75,12 +75,12 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-white/15 bg-[#191A1F] p-8 text-center">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-[#FF693D]" />
+      <div className="rounded-2xl border border-white/15 bg-[#160505] p-8 text-center">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-[#EEDEC5]" />
         <h3 className="mt-4 font-display text-2xl font-semibold text-white">
           Inquiry Received
         </h3>
-        <p className="mt-2 text-sm text-[#A5A5AD]">
+        <p className="mt-2 text-sm text-[#CBBBA6]">
           Thank you for reaching out. Our growth team will review your brief and respond within 24
           hours.
         </p>
@@ -96,7 +96,7 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
             href={SITE.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#FF693D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#FF7E57]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#490404] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#660909]"
           >
             <MessageCircle className="h-4 w-4" />
             Chat on WhatsApp
@@ -110,11 +110,11 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-white/12 bg-[#191A1F] p-6 sm:p-8 space-y-6"
+      className="rounded-2xl border border-white/12 bg-[#160505] p-6 sm:p-8 space-y-6"
     >
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-[#A5A5AD]">
+          <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-[#CBBBA6]">
             Full Name *
           </label>
           <input
@@ -124,11 +124,11 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="mt-2 w-full rounded-lg border border-white/12 bg-[#101114] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#FF693D] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-white/12 bg-[#000000] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#EEDEC5]/75 focus:outline-none"
           />
         </div>
         <div>
-          <label htmlFor="contact-email" className="block text-xs font-mono uppercase tracking-wider text-[#A5A5AD]">
+          <label htmlFor="contact-email" className="block text-xs font-mono uppercase tracking-wider text-[#CBBBA6]">
             Business Email *
           </label>
           <input
@@ -138,11 +138,11 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-2 w-full rounded-lg border border-white/12 bg-[#101114] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#FF693D] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-white/12 bg-[#000000] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#EEDEC5]/75 focus:outline-none"
           />
         </div>
         <div>
-          <label htmlFor="contact-phone" className="block text-xs font-mono uppercase tracking-wider text-[#A5A5AD]">
+          <label htmlFor="contact-phone" className="block text-xs font-mono uppercase tracking-wider text-[#CBBBA6]">
             Phone / WhatsApp *
           </label>
           <input
@@ -152,11 +152,11 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98765 43210"
-            className="mt-2 w-full rounded-lg border border-white/12 bg-[#101114] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#FF693D] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-white/12 bg-[#000000] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#EEDEC5]/75 focus:outline-none"
           />
         </div>
         <div>
-          <label htmlFor="contact-company" className="block text-xs font-mono uppercase tracking-wider text-[#A5A5AD]">
+          <label htmlFor="contact-company" className="block text-xs font-mono uppercase tracking-wider text-[#CBBBA6]">
             Company Name
           </label>
           <input
@@ -165,14 +165,14 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Brand or company"
-            className="mt-2 w-full rounded-lg border border-white/12 bg-[#101114] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#FF693D] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-white/12 bg-[#000000] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#EEDEC5]/75 focus:outline-none"
           />
         </div>
       </div>
 
       {!compact && (
         <div>
-          <span className="block text-xs font-mono uppercase tracking-wider text-[#A5A5AD]">
+          <span className="block text-xs font-mono uppercase tracking-wider text-[#CBBBA6]">
             Required Services
           </span>
           <div className="mt-2.5 flex flex-wrap gap-2">
@@ -185,8 +185,8 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
                   onClick={() => toggleService(s.title)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                     active
-                      ? "border-[#FF693D] bg-[#FF693D]/15 text-[#FF693D]"
-                      : "border-white/12 bg-[#101114] text-[#A5A5AD] hover:border-white/30 hover:text-white"
+                      ? "border-[#EEDEC5]/75 bg-[#490404]/70 text-[#EEDEC5]"
+                      : "border-white/12 bg-[#000000] text-[#CBBBA6] hover:border-white/30 hover:text-white"
                   }`}
                 >
                   {s.title}
@@ -198,14 +198,14 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
       )}
 
       <div>
-        <label htmlFor="contact-budget" className="block text-xs font-mono uppercase tracking-wider text-[#A5A5AD]">
+        <label htmlFor="contact-budget" className="block text-xs font-mono uppercase tracking-wider text-[#CBBBA6]">
           Project Budget Range
         </label>
         <select
           id="contact-budget"
           value={budget}
           onChange={(e) => setBudget(e.target.value)}
-          className="mt-2 w-full rounded-lg border border-white/12 bg-[#101114] px-4 py-3 text-sm text-white focus:border-[#FF693D] focus:outline-none"
+          className="mt-2 w-full rounded-lg border border-white/12 bg-[#000000] px-4 py-3 text-sm text-white focus:border-[#EEDEC5]/75 focus:outline-none"
         >
           {BUDGET_RANGES.map((range) => (
             <option key={range} value={range}>
@@ -216,7 +216,7 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
       </div>
 
       <div>
-        <label htmlFor="contact-description" className="block text-xs font-mono uppercase tracking-wider text-[#A5A5AD]">
+        <label htmlFor="contact-description" className="block text-xs font-mono uppercase tracking-wider text-[#CBBBA6]">
           Project Description *
         </label>
         <textarea
@@ -226,7 +226,7 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Tell us about your business, current bottlenecks, and growth goals..."
-          className="mt-2 w-full rounded-lg border border-white/12 bg-[#101114] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#FF693D] focus:outline-none"
+          className="mt-2 w-full rounded-lg border border-white/12 bg-[#000000] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#EEDEC5]/75 focus:outline-none"
         />
       </div>
 
@@ -240,7 +240,7 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF693D] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#FF7E57] disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#490404] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#660909] disabled:opacity-60"
         >
           {status === "submitting" ? (
             <>
@@ -261,7 +261,7 @@ export function ContactForm({ defaultService, compact = false }: ContactFormProp
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-medium text-white transition hover:border-white/35 hover:bg-white/5"
         >
-          <MessageCircle className="h-4 w-4 text-[#FF693D]" />
+          <MessageCircle className="h-4 w-4 text-[#EEDEC5]" />
           Chat on WhatsApp
         </a>
       </div>

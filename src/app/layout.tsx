@@ -68,7 +68,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#101114] text-white selection:bg-[#FF693D] selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#000000] text-white selection:bg-[#490404] selection:text-[#EEDEC5]">
         <MotionProvider>
           <Navbar />
           <main className="flex-1">

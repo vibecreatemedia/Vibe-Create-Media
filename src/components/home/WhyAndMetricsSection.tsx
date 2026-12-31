@@ -3,17 +3,17 @@ import { CountUp, Reveal } from "@/components/Reveal";
 
 export function WhyAndMetricsSection() {
   return (
-    <section className="bg-[#191A1F] py-20 text-white lg:py-28">
+    <section className="bg-[#160505] py-20 text-white lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#FF693D]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
               07 — Why Vibe Create Media
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
               Not another agency. A growth system with skin in the game.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#A5A5AD]">
+            <p className="mt-4 text-base leading-relaxed text-[#CBBBA6]">
               We don&apos;t compete on promises. We compete on frameworks, data, and the kind of
               results that make other agencies uncomfortable.
             </p>
@@ -27,10 +27,10 @@ export function WhyAndMetricsSection() {
                 className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6"
               >
                 <div className="sm:col-span-5 flex items-baseline gap-3">
-                  <span className="font-mono text-xs text-[#FF693D]">{item.number}</span>
+                  <span className="font-mono text-xs text-[#EEDEC5]">{item.number}</span>
                   <h3 className="font-display text-lg font-bold text-white">{item.title}</h3>
                 </div>
-                <p className="sm:col-span-7 text-sm leading-relaxed text-[#A5A5AD]">
+                <p className="sm:col-span-7 text-sm leading-relaxed text-[#CBBBA6]">
                   {item.description}
                 </p>
               </Reveal>
@@ -43,9 +43,9 @@ export function WhyAndMetricsSection() {
             <Reveal
               key={stat.label}
               delay={i * 0.07}
-              className="rounded-2xl border border-white/12 bg-[#101114] p-7"
+              className="rounded-2xl border border-white/12 bg-[#000000] p-7"
             >
-              <p className="font-display text-4xl font-bold text-[#FF693D] sm:text-5xl">
+              <p className="font-display text-4xl font-bold text-[#EEDEC5] sm:text-5xl">
                 {"value" in stat && typeof stat.value === "number" ? (
                   <CountUp
                     target={stat.value}
@@ -59,7 +59,7 @@ export function WhyAndMetricsSection() {
               <h3 className="mt-3 font-display text-base font-semibold text-white">
                 {stat.label}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#A5A5AD]">{stat.caption}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#CBBBA6]">{stat.caption}</p>
             </Reveal>
           ))}
         </div>

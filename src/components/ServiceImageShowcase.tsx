@@ -44,23 +44,23 @@ export function ServiceImageShowcase({
   }, [expanded]);
 
   return (
-    <section className="border-y border-white/10 bg-[#191A1F] py-20 text-white lg:py-24">
+    <section className="border-y border-white/10 bg-[#160505] py-20 text-white lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#FF693D]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
               {eyebrow}
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
               {heading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#A5A5AD]">
+            <p className="mt-3 text-base leading-relaxed text-[#CBBBA6]">
               {description}
             </p>
           </div>
           <a
             href="#service-inquiry"
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#FF693D] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#FF7E57] lg:self-end"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#490404] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#660909] lg:self-end"
           >
             {ctaLabel}
             <ArrowDownRight className="h-4 w-4" />
@@ -68,20 +68,20 @@ export function ServiceImageShowcase({
         </Reveal>
 
         <Reveal delay={0.08} className="mt-10">
-          <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#101114] p-3 shadow-2xl sm:p-5">
+          <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#000000] p-3 shadow-2xl sm:p-5">
             <div className="mb-3 flex items-center justify-between px-1">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#FF693D]" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-[#D4D4DC]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#490404]" />
+                <span className="font-mono text-[11px] uppercase tracking-widest text-[#EEDEC5]">
                   {badgeLabel}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setExpanded(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#D4D4DC] transition hover:border-[#FF693D] hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#EEDEC5] transition hover:border-[#EEDEC5]/75 hover:text-white"
               >
-                <Maximize2 className="h-3 w-3 text-[#FF693D]" />
+                <Maximize2 className="h-3 w-3 text-[#EEDEC5]" />
                 View Full Size
               </button>
             </div>
@@ -90,7 +90,7 @@ export function ServiceImageShowcase({
               type="button"
               onClick={() => setExpanded(true)}
               aria-label={`Expand ${badgeLabel}`}
-              className="group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF693D]"
+              className="group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
             >
               <div className={`relative ${aspectClass} w-full`}>
                 <Image
@@ -125,10 +125,10 @@ export function ServiceImageShowcase({
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-[#191A1F] p-3 shadow-2xl sm:p-4"
+              className="relative w-full max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-[#160505] p-3 shadow-2xl sm:p-4"
             >
               <div className="mb-3 flex items-center justify-between px-1">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#FF693D]">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
                   {badgeLabel}
                 </span>
                 <button

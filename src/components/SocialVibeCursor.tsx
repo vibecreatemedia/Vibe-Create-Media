@@ -176,43 +176,43 @@ export function SocialVibeCursor() {
         ring.style.width = "118px";
         ring.style.height = "34px";
         ring.style.borderRadius = "9999px";
-        ring.style.borderColor = "rgba(255, 105, 61, 0.85)";
-        ring.style.backgroundColor = "rgba(16, 17, 20, 0.92)";
-        ring.style.boxShadow = "0 10px 26px rgba(0, 0, 0, 0.35)";
+        ring.style.borderColor = "rgba(238, 222, 197, 0.7)";
+        ring.style.backgroundColor = "rgba(73, 4, 4, 0.94)";
+        ring.style.boxShadow = "0 10px 26px rgba(0, 0, 0, 0.45)";
         label.textContent = "VIEW PROJECT";
-        label.style.color = "#FFFFFF";
+        label.style.color = "#EEDEC5";
         label.style.opacity = "1";
       } else if (currentMode === "video") {
         ring.style.width = "76px";
         ring.style.height = "34px";
         ring.style.borderRadius = "9999px";
-        ring.style.borderColor = "rgba(255, 105, 61, 1)";
-        ring.style.backgroundColor = "rgba(255, 105, 61, 0.95)";
-        ring.style.boxShadow = "0 10px 26px rgba(255, 105, 61, 0.28)";
+        ring.style.borderColor = "rgba(238, 222, 197, 0.85)";
+        ring.style.backgroundColor = "rgba(73, 4, 4, 0.96)";
+        ring.style.boxShadow = "0 10px 26px rgba(73, 4, 4, 0.45)";
         label.textContent = "PLAY";
-        label.style.color = "#FFFFFF";
+        label.style.color = "#EEDEC5";
         label.style.opacity = "1";
       } else if (currentMode === "button") {
         ring.style.width = "52px";
         ring.style.height = "52px";
         ring.style.borderRadius = "9999px";
-        ring.style.borderColor = "rgba(255, 105, 61, 0.85)";
-        ring.style.backgroundColor = "rgba(255, 105, 61, 0.12)";
-        ring.style.boxShadow = "0 0 0 1px rgba(255, 105, 61, 0.12)";
+        ring.style.borderColor = "rgba(238, 222, 197, 0.8)";
+        ring.style.backgroundColor = "rgba(73, 4, 4, 0.25)";
+        ring.style.boxShadow = "0 0 0 1px rgba(238, 222, 197, 0.14)";
         label.style.opacity = "0";
       } else if (currentMode === "link") {
         ring.style.width = "42px";
         ring.style.height = "42px";
         ring.style.borderRadius = "9999px";
-        ring.style.borderColor = "rgba(255, 105, 61, 0.72)";
-        ring.style.backgroundColor = "rgba(255, 105, 61, 0.06)";
+        ring.style.borderColor = "rgba(238, 222, 197, 0.65)";
+        ring.style.backgroundColor = "rgba(73, 4, 4, 0.15)";
         ring.style.boxShadow = "none";
         label.style.opacity = "0";
       } else {
         ring.style.width = "30px";
         ring.style.height = "30px";
         ring.style.borderRadius = "9999px";
-        ring.style.borderColor = "rgba(255, 105, 61, 0.5)";
+        ring.style.borderColor = "rgba(238, 222, 197, 0.55)";
         ring.style.backgroundColor = "transparent";
         ring.style.boxShadow = "none";
         label.style.opacity = "0";
@@ -494,7 +494,7 @@ export function SocialVibeCursor() {
       <div ref={trailRef} className="pointer-events-none fixed inset-0 overflow-hidden" />
       <div
         ref={ringRef}
-        className="vcm-cursor-ring pointer-events-none fixed top-0 left-0 flex items-center justify-center border border-[#FF693D]/50 opacity-0 will-change-transform"
+        className="vcm-cursor-ring pointer-events-none fixed top-0 left-0 flex items-center justify-center border border-[#EEDEC5]/55 opacity-0 will-change-transform"
       >
         <span
           ref={labelRef}
@@ -503,7 +503,7 @@ export function SocialVibeCursor() {
       </div>
       <div
         ref={dotRef}
-        className="vcm-cursor-dot pointer-events-none fixed top-0 left-0 h-2 w-2 rounded-full bg-[#FF693D] opacity-0 will-change-transform"
+        className="vcm-cursor-dot pointer-events-none fixed top-0 left-0 h-2.5 w-2.5 rounded-full border border-[#EEDEC5]/75 bg-[#490404] opacity-0 will-change-transform"
       />
     </div>
   );

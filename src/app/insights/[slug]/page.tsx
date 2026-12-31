@@ -37,18 +37,18 @@ export default async function InsightArticlePage({
 
   return (
     <>
-      <article className="bg-[#101114] pt-32 pb-16 text-white lg:pt-40 lg:pb-20">
+      <article className="bg-[#000000] pt-32 pb-16 text-white lg:pt-40 lg:pb-20">
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
           <Link
             href="/insights"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#A5A5AD] hover:text-[#FF693D]"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#CBBBA6] hover:text-[#EEDEC5]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All Insights
           </Link>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs text-[#A5A5AD]">
-            <span className="text-[#FF693D]">{article.category}</span>
+          <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs text-[#CBBBA6]">
+            <span className="text-[#EEDEC5]">{article.category}</span>
             <span>•</span>
             <span>{article.readTime} read</span>
             <span>•</span>
@@ -58,7 +58,7 @@ export default async function InsightArticlePage({
           <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
             {article.title}
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-[#A5A5AD]">{article.excerpt}</p>
+          <p className="mt-5 text-lg leading-relaxed text-[#CBBBA6]">{article.excerpt}</p>
 
           <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-white/12">
             <Image
@@ -72,14 +72,14 @@ export default async function InsightArticlePage({
         </div>
       </article>
 
-      <section className="bg-[#F6F5F2] py-16 text-[#171717] lg:py-20">
+      <section className="bg-[#EEDEC5] py-16 text-[#000000] lg:py-20">
         <div className="mx-auto max-w-3xl px-6 lg:px-10 space-y-10">
           {article.sections.map((sec) => (
             <div key={sec.heading}>
-              <h2 className="font-display text-2xl font-bold text-[#171717] sm:text-3xl">
+              <h2 className="font-display text-2xl font-bold text-[#000000] sm:text-3xl">
                 {sec.heading}
               </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#3B3B42]">
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#2C1513]">
                 {sec.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -89,22 +89,22 @@ export default async function InsightArticlePage({
         </div>
 
         <div className="mx-auto mt-20 max-w-7xl px-6 lg:px-10">
-          <div className="border-t border-[#171717]/10 pt-12">
-            <h2 className="font-display text-2xl font-bold text-[#171717]">Related Insights</h2>
+          <div className="border-t border-[#000000]/10 pt-12">
+            <h2 className="font-display text-2xl font-bold text-[#000000]">Related Insights</h2>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
               {related.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/insights/${item.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#171717]/10 bg-white p-6 hover:border-[#FF693D]"
+                  className="group flex flex-col justify-between rounded-2xl border border-[#000000]/10 bg-white p-6 hover:border-[#490404]"
                 >
                   <div>
-                    <span className="font-mono text-xs text-[#FF693D]">{item.category}</span>
-                    <h3 className="mt-2 font-display text-lg font-bold text-[#171717] group-hover:text-[#FF693D]">
+                    <span className="font-mono text-xs text-[#490404]">{item.category}</span>
+                    <h3 className="mt-2 font-display text-lg font-bold text-[#000000] group-hover:text-[#490404]">
                       {item.title}
                     </h3>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717]">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#000000]">
                     Read More
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>

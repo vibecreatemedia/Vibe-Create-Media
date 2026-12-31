@@ -34,11 +34,11 @@ export function ServiceVideoShowcase({
   };
 
   return (
-    <section className="border-y border-white/10 bg-[#191A1F] py-20 text-white lg:py-24">
+    <section className="border-y border-white/10 bg-[#160505] py-20 text-white lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FF693D]/30 bg-[#FF693D]/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#FF693D]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#EEDEC5]/30 bg-[#490404]/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#EEDEC5]">
               <Sparkles className="h-3.5 w-3.5" />
               {eyebrow}
             </div>
@@ -47,12 +47,12 @@ export function ServiceVideoShowcase({
               {heading}
             </h2>
 
-            <p className="text-base leading-relaxed text-[#A5A5AD]">{description}</p>
+            <p className="text-base leading-relaxed text-[#CBBBA6]">{description}</p>
 
-            <ul className="space-y-3 border-t border-white/10 pt-6 text-sm text-[#D4D4DC]">
+            <ul className="space-y-3 border-t border-white/10 pt-6 text-sm text-[#EEDEC5]">
               {highlights.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF693D]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#490404]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -61,7 +61,7 @@ export function ServiceVideoShowcase({
             <div className="pt-2">
               <a
                 href="#service-inquiry"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FF693D] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#FF7E57]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#490404] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#660909]"
               >
                 Start Your Website Project
                 <ArrowDownRight className="h-4 w-4" />
@@ -70,16 +70,16 @@ export function ServiceVideoShowcase({
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#101114] p-3 shadow-2xl sm:p-4">
+            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#000000] p-3 shadow-2xl sm:p-4">
               <div className="mb-3 flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF693D]" />
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-[#D4D4DC]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#490404]" />
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-[#EEDEC5]">
                     {badgeLabel}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#A5A5AD]">
-                  <Volume2 className="h-3.5 w-3.5 text-[#FF693D]" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#CBBBA6]">
+                  <Volume2 className="h-3.5 w-3.5 text-[#EEDEC5]" />
                   Audio Included
                 </span>
               </div>
@@ -101,12 +101,12 @@ export function ServiceVideoShowcase({
                     type="button"
                     onClick={handleStartPlayback}
                     aria-label={`Play ${badgeLabel}`}
-                    className="group absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-t from-black/80 via-black/35 to-black/20 transition hover:bg-black/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF693D]"
+                    className="group absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-t from-black/80 via-black/35 to-black/20 transition hover:bg-black/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
                   >
-                    <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#FF693D] text-white shadow-xl shadow-[#FF693D]/25 transition-transform duration-300 group-hover:scale-110">
+                    <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#490404] text-white shadow-xl shadow-[#490404]/40 transition-transform duration-300 group-hover:scale-110">
                       <Play className="h-8 w-8 fill-current ml-1" />
                     </span>
-                    <span className="rounded-full border border-white/20 bg-[#101114]/80 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white backdrop-blur-sm">
+                    <span className="rounded-full border border-white/20 bg-[#000000]/80 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white backdrop-blur-sm">
                       Watch Showcase Film
                     </span>
                   </button>

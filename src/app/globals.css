@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg-dark: #101114;
-  --bg-dark-secondary: #191a1f;
-  --bg-dark-elevated: #22242b;
-  --bg-light: #f6f5f2;
+  --bg-dark: #000000;
+  --bg-dark-secondary: #160505;
+  --bg-dark-elevated: #240606;
+  --bg-light: #eedec5;
   --bg-white: #ffffff;
 
   --text-light: #ffffff;
-  --text-light-muted: #a5a5ad;
-  --text-dark: #171717;
-  --text-dark-muted: #5a5a62;
+  --text-light-muted: #cbbba6;
+  --text-dark: #000000;
+  --text-dark-muted: #492826;
 
-  --accent: #ff693d;
-  --accent-hover: #ff7e57;
-  --border-dark: rgba(255, 255, 255, 0.12);
-  --border-light: rgba(23, 23, 23, 0.1);
+  --accent: #490404;
+  --accent-hover: #660909;
+  --accent-cream: #eedec5;
+  --border-dark: rgba(238, 222, 197, 0.14);
+  --border-light: rgba(73, 4, 4, 0.14);
 }
 
 @theme inline {
@@ -23,6 +24,7 @@
   --color-bg-dark-secondary: var(--bg-dark-secondary);
   --color-bg-light: var(--bg-light);
   --color-accent: var(--accent);
+  --color-accent-cream: var(--accent-cream);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -97,7 +99,7 @@ h4,
 }
 
 .vcm-cursor-dot {
-  box-shadow: 0 0 10px rgba(255, 105, 61, 0.55);
+  box-shadow: 0 0 10px rgba(238, 222, 197, 0.45);
   transition: opacity 0.16s ease;
 }
 

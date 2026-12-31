@@ -5,7 +5,7 @@ import { NAV_LINKS, SERVICES, SITE } from "@/data/vcm";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/12 bg-[#101114] text-white">
+    <footer className="border-t border-white/12 bg-[#000000] text-white">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-5">
@@ -18,17 +18,17 @@ export function Footer() {
                 className="h-9 w-9 object-contain"
               />
               <span className="font-display text-xl font-semibold tracking-tight">
-                Vibe Create <span className="text-[#FF693D]">Media</span>
+                Vibe Create <span className="text-[#EEDEC5]">Media</span>
               </span>
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-[#A5A5AD]">
+            <p className="max-w-sm text-sm leading-relaxed text-[#CBBBA6]">
               We build brands, content, campaigns, and growth systems for businesses ready to
               dominate their market.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FF693D] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#FF7E57]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#490404] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#660909]"
               >
                 Start Your Project
                 <ArrowUpRight className="h-4 w-4" />
@@ -49,7 +49,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Follow Vibe Create Media on Instagram"
                 title="Instagram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white transition-all duration-200 ease-out hover:scale-110 hover:border-[#FF693D] hover:bg-[#FF693D]/15 hover:text-[#FF693D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF693D]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white transition-all duration-200 ease-out hover:scale-110 hover:border-[#EEDEC5]/75 hover:bg-[#490404]/70 hover:text-[#EEDEC5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -66,7 +66,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Follow Vibe Create Media on LinkedIn"
                 title="LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white transition-all duration-200 ease-out hover:scale-110 hover:border-[#FF693D] hover:bg-[#FF693D]/15 hover:text-[#FF693D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF693D]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white transition-all duration-200 ease-out hover:scale-110 hover:border-[#EEDEC5]/75 hover:bg-[#490404]/70 hover:text-[#EEDEC5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -83,7 +83,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Subscribe to Vibe Create Media on YouTube"
                 title="YouTube"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white transition-all duration-200 ease-out hover:scale-110 hover:border-[#FF693D] hover:bg-[#FF693D]/15 hover:text-[#FF693D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF693D]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white transition-all duration-200 ease-out hover:scale-110 hover:border-[#EEDEC5]/75 hover:bg-[#490404]/70 hover:text-[#EEDEC5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -98,7 +98,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-[#A5A5AD]">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[#CBBBA6]">
               Navigate
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -106,7 +106,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[#D4D4DC] transition-colors hover:text-[#FF693D]"
+                    className="text-[#EEDEC5] transition-colors hover:text-[#EEDEC5]"
                   >
                     {link.label}
                   </Link>
@@ -116,7 +116,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-[#A5A5AD]">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[#CBBBA6]">
               Services
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -124,7 +124,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-[#D4D4DC] transition-colors hover:text-[#FF693D]"
+                    className="text-[#EEDEC5] transition-colors hover:text-[#EEDEC5]"
                   >
                     {service.title}
                   </Link>
@@ -134,37 +134,37 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-[#A5A5AD]">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[#CBBBA6]">
               Get In Touch
             </h3>
-            <ul className="mt-4 space-y-4 text-sm text-[#D4D4DC]">
+            <ul className="mt-4 space-y-4 text-sm text-[#EEDEC5]">
               <li>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="inline-flex items-start gap-2.5 transition-colors hover:text-[#FF693D]"
+                  className="inline-flex items-start gap-2.5 transition-colors hover:text-[#EEDEC5]"
                 >
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#FF693D]" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#EEDEC5]" />
                   <span>{SITE.email}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={SITE.phoneHref}
-                  className="inline-flex items-start gap-2.5 transition-colors hover:text-[#FF693D]"
+                  className="inline-flex items-start gap-2.5 transition-colors hover:text-[#EEDEC5]"
                 >
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#FF693D]" />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#EEDEC5]" />
                   <span>{SITE.phone}</span>
                 </a>
               </li>
-              <li className="inline-flex items-start gap-2.5 text-[#A5A5AD]">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF693D]" />
+              <li className="inline-flex items-start gap-2.5 text-[#CBBBA6]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EEDEC5]" />
                 <span className="leading-relaxed">{SITE.address}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-[#A5A5AD] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-[#CBBBA6] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {SITE.copyrightYear} {SITE.name} ({SITE.legalEntity}). All rights reserved.
           </p>

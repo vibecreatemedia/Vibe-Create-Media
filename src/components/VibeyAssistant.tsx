@@ -139,11 +139,11 @@ export function VibeyAssistant() {
             transition={{ duration: 0.2 }}
             role="dialog"
             aria-label="Vibey AI Assistant"
-            className="mb-3 w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-[#191A1F] text-white shadow-2xl"
+            className="mb-3 w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-[#160505] text-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#101114] px-4 py-3.5">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#000000] px-4 py-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#FF693D]/40 bg-[#191A1F]">
+                <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#EEDEC5]/35 bg-[#160505]">
                   <Image
                     src="/images/icons/navbar-icon.png"
                     alt="Vibey mascot"
@@ -151,13 +151,13 @@ export function VibeyAssistant() {
                     height={22}
                     className="h-5 w-5 object-contain"
                   />
-                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#101114] bg-emerald-400" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#000000] bg-emerald-400" />
                 </div>
                 <div>
                   <p className="font-display text-sm font-bold text-white flex items-center gap-1.5">
-                    Vibey <Sparkles className="h-3 w-3 text-[#FF693D]" />
+                    Vibey <Sparkles className="h-3 w-3 text-[#EEDEC5]" />
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#A5A5AD]">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#CBBBA6]">
                     VCM Growth Assistant
                   </p>
                 </div>
@@ -167,20 +167,20 @@ export function VibeyAssistant() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close Vibey assistant"
-                className="rounded-lg p-1.5 text-[#A5A5AD] hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1.5 text-[#CBBBA6] hover:bg-white/10 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex border-b border-white/10 bg-[#101114]/60 text-xs font-medium">
+            <div className="flex border-b border-white/10 bg-[#000000]/60 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setMode("chat")}
                 className={`flex-1 py-2.5 transition ${
                   mode === "chat"
-                    ? "border-b-2 border-[#FF693D] text-white"
-                    : "text-[#A5A5AD] hover:text-white"
+                    ? "border-b-2 border-[#EEDEC5]/75 text-white"
+                    : "text-[#CBBBA6] hover:text-white"
                 }`}
               >
                 Ask Vibey
@@ -190,8 +190,8 @@ export function VibeyAssistant() {
                 onClick={() => setMode("enquiry")}
                 className={`flex-1 py-2.5 transition ${
                   mode === "enquiry"
-                    ? "border-b-2 border-[#FF693D] text-white"
-                    : "text-[#A5A5AD] hover:text-white"
+                    ? "border-b-2 border-[#EEDEC5]/75 text-white"
+                    : "text-[#CBBBA6] hover:text-white"
                 }`}
               >
                 Quick Enquiry
@@ -211,8 +211,8 @@ export function VibeyAssistant() {
                       <div
                         className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                           m.sender === "user"
-                            ? "bg-[#FF693D] text-white"
-                            : "border border-white/10 bg-[#101114] text-[#D4D4DC]"
+                            ? "bg-[#490404] text-white"
+                            : "border border-white/10 bg-[#000000] text-[#EEDEC5]"
                         }`}
                       >
                         {m.text}
@@ -221,7 +221,7 @@ export function VibeyAssistant() {
                         <Link
                           href={m.cta.href}
                           onClick={() => setOpen(false)}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#FF693D] hover:underline"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#EEDEC5] hover:underline"
                         >
                           {m.cta.label}
                           <ArrowUpRight className="h-3 w-3" />
@@ -237,7 +237,7 @@ export function VibeyAssistant() {
                       key={p.label}
                       type="button"
                       onClick={() => handleQuickPrompt(p)}
-                      className="rounded-full border border-white/12 bg-[#101114] px-2.5 py-1 text-[11px] text-[#D4D4DC] hover:border-[#FF693D] hover:text-white"
+                      className="rounded-full border border-white/12 bg-[#000000] px-2.5 py-1 text-[11px] text-[#EEDEC5] hover:border-[#EEDEC5]/75 hover:text-white"
                     >
                       {p.label}
                     </button>
@@ -253,12 +253,12 @@ export function VibeyAssistant() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ask about services, UGC, pricing..."
-                    className="flex-1 rounded-full border border-white/12 bg-[#101114] px-3.5 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#FF693D] focus:outline-none"
+                    className="flex-1 rounded-full border border-white/12 bg-[#000000] px-3.5 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#EEDEC5]/75 focus:outline-none"
                   />
                   <button
                     type="submit"
                     aria-label="Send message"
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF693D] text-white hover:bg-[#FF7E57]"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#490404] text-white hover:bg-[#660909]"
                   >
                     <Send className="h-3.5 w-3.5" />
                   </button>
@@ -268,9 +268,9 @@ export function VibeyAssistant() {
               <div className="p-4">
                 {submitted ? (
                   <div className="py-6 text-center space-y-3">
-                    <CheckCircle2 className="mx-auto h-9 w-9 text-[#FF693D]" />
+                    <CheckCircle2 className="mx-auto h-9 w-9 text-[#EEDEC5]" />
                     <p className="font-display text-base font-bold">Enquiry Sent!</p>
-                    <p className="text-xs text-[#A5A5AD]">
+                    <p className="text-xs text-[#CBBBA6]">
                       Our team will reply within 24 hours.
                     </p>
                     <button
@@ -288,34 +288,34 @@ export function VibeyAssistant() {
                       placeholder="Your name *"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-lg border border-white/12 bg-[#101114] px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#FF693D] focus:outline-none"
+                      className="w-full rounded-lg border border-white/12 bg-[#000000] px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#EEDEC5]/75 focus:outline-none"
                     />
                     <input
                       type="email"
                       placeholder="Business email *"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-lg border border-white/12 bg-[#101114] px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#FF693D] focus:outline-none"
+                      className="w-full rounded-lg border border-white/12 bg-[#000000] px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#EEDEC5]/75 focus:outline-none"
                     />
                     <input
                       type="tel"
                       placeholder="Phone / WhatsApp *"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full rounded-lg border border-white/12 bg-[#101114] px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#FF693D] focus:outline-none"
+                      className="w-full rounded-lg border border-white/12 bg-[#000000] px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#EEDEC5]/75 focus:outline-none"
                     />
                     <textarea
                       rows={3}
                       placeholder="What are you looking to build or scale? *"
                       value={brief}
                       onChange={(e) => setBrief(e.target.value)}
-                      className="w-full rounded-lg border border-white/12 bg-[#101114] px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#FF693D] focus:outline-none"
+                      className="w-full rounded-lg border border-white/12 bg-[#000000] px-3 py-2 text-xs text-white placeholder:text-white/40 focus:border-[#EEDEC5]/75 focus:outline-none"
                     />
                     {error && <p className="text-[11px] text-red-400">{error}</p>}
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#FF693D] py-2.5 text-xs font-semibold text-white hover:bg-[#FF7E57] disabled:opacity-60"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#490404] py-2.5 text-xs font-semibold text-white hover:bg-[#660909] disabled:opacity-60"
                     >
                       {submitting ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -330,9 +330,9 @@ export function VibeyAssistant() {
                       href={SITE.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/12 py-2 text-[11px] text-[#D4D4DC] hover:bg-white/5"
+                      className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/12 py-2 text-[11px] text-[#EEDEC5] hover:bg-white/5"
                     >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#FF693D]" />
+                      <MessageCircle className="h-3.5 w-3.5 text-[#EEDEC5]" />
                       Or Chat Directly on WhatsApp
                     </a>
                   </form>
@@ -347,7 +347,7 @@ export function VibeyAssistant() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? "Close Vibey assistant" : "Open Vibey assistant"}
-        className="group flex items-center gap-2.5 rounded-full border border-white/15 bg-[#191A1F] px-4 py-3 text-white shadow-xl transition hover:border-[#FF693D]"
+        className="group flex items-center gap-2.5 rounded-full border border-white/15 bg-[#160505] px-4 py-3 text-white shadow-xl transition hover:border-[#EEDEC5]/75"
       >
         <Image
           src="/images/icons/navbar-icon.png"
@@ -357,7 +357,7 @@ export function VibeyAssistant() {
           className="h-6 w-6 object-contain"
         />
         <span className="font-display text-xs font-semibold tracking-wide">
-          Ask <span className="text-[#FF693D]">Vibey</span>
+          Ask <span className="text-[#EEDEC5]">Vibey</span>
         </span>
       </button>
     </div>

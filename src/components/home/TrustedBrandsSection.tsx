@@ -7,15 +7,15 @@ export function TrustedBrandsSection() {
   return (
     <section
       aria-label="Trusted by Brands"
-      className="border-y border-white/10 bg-[#191A1F] py-8 overflow-hidden"
+      className="border-y border-white/10 bg-[#160505] py-8 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 mb-5 flex items-center justify-between">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#A5A5AD]">
+        <p className="font-mono text-xs uppercase tracking-widest text-[#CBBBA6]">
           02 — Brands We&apos;ve Worked With
         </p>
         <Link
           href="/case-studies"
-          className="text-xs font-medium text-[#FF693D] hover:underline"
+          className="text-xs font-medium text-[#EEDEC5] hover:underline"
         >
           View Case Studies →
         </Link>
@@ -27,13 +27,13 @@ export function TrustedBrandsSection() {
             <Link
               key={`${brand.slug}-${idx}`}
               href={`/case-studies/${brand.slug}`}
-              className="group mx-3 flex items-center gap-4 rounded-full border border-white/10 bg-[#101114] px-6 py-3 transition hover:border-[#FF693D]/60"
+              className="group mx-3 flex items-center gap-4 rounded-full border border-white/10 bg-[#000000] px-6 py-3 transition hover:border-[#EEDEC5]/50"
             >
-              <span className="h-2 w-2 rounded-full bg-[#FF693D]" />
-              <span className="font-display text-sm font-semibold tracking-tight text-white group-hover:text-[#FF693D] transition-colors whitespace-nowrap">
+              <span className="h-2 w-2 rounded-full bg-[#490404]" />
+              <span className="font-display text-sm font-semibold tracking-tight text-white group-hover:text-[#EEDEC5] transition-colors whitespace-nowrap">
                 {brand.name}
               </span>
-              <span className="text-xs text-[#A5A5AD] whitespace-nowrap">
+              <span className="text-xs text-[#CBBBA6] whitespace-nowrap">
                 {brand.industry}
               </span>
             </Link>

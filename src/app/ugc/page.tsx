@@ -18,15 +18,15 @@ export default function UgcPage() {
 
   return (
     <>
-      <section className="bg-[#101114] pt-32 pb-16 text-white lg:pt-40 lg:pb-20">
+      <section className="bg-[#000000] pt-32 pb-16 text-white lg:pt-40 lg:pb-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#FF693D]">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
             UGC Video Lab
           </p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-[1.06] tracking-tight sm:text-6xl">
             Scroll-stopping UGC that sells without looking like an ad.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#A5A5AD] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#CBBBA6] sm:text-lg">
             UGC videos outperform traditional ads by up to 4x. We handle strategy, creator
             sourcing, scripting, production, editing, and A/B hook variations.
           </p>
@@ -35,7 +35,7 @@ export default function UgcPage() {
             {UGC_CATEGORIES.map((cat) => (
               <span
                 key={cat}
-                className="rounded-full border border-white/12 bg-[#191A1F] px-3.5 py-1.5 text-xs text-[#D4D4DC]"
+                className="rounded-full border border-white/12 bg-[#160505] px-3.5 py-1.5 text-xs text-[#EEDEC5]"
               >
                 {cat}
               </span>
@@ -44,7 +44,7 @@ export default function UgcPage() {
         </div>
       </section>
 
-      <section className="bg-[#191A1F] py-16 text-white lg:py-24">
+      <section className="bg-[#160505] py-16 text-white lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
             <div className="flex flex-wrap gap-2">
@@ -55,8 +55,8 @@ export default function UgcPage() {
                   onClick={() => setSelectedCategory(tab)}
                   className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                     selectedCategory === tab
-                      ? "bg-[#FF693D] text-white"
-                      : "border border-white/12 bg-[#101114] text-[#A5A5AD] hover:text-white"
+                      ? "bg-[#490404] text-white"
+                      : "border border-white/12 bg-[#000000] text-[#CBBBA6] hover:text-white"
                   }`}
                 >
                   {tab}
@@ -65,7 +65,7 @@ export default function UgcPage() {
             </div>
             <Link
               href={`/contact?service=${encodeURIComponent("UGC Video Creation")}`}
-              className="inline-flex items-center gap-2 rounded-full bg-[#FF693D] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#FF7E57]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#490404] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#660909]"
             >
               Book a UGC Strategy Call
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -76,7 +76,7 @@ export default function UgcPage() {
             {visibleItems.map((item) => (
               <div
                 key={item.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#101114]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#000000]"
               >
                 <button
                   type="button"
@@ -90,9 +90,9 @@ export default function UgcPage() {
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101114]/90 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/90 via-transparent to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF693D] text-white shadow-lg transition-transform group-hover:scale-110">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#490404] text-white shadow-lg transition-transform group-hover:scale-110">
                       <Play className="h-5 w-5 fill-current ml-0.5" />
                     </span>
                   </div>
@@ -106,10 +106,10 @@ export default function UgcPage() {
                   </div>
                 </button>
                 <div className="flex flex-1 flex-col justify-between p-5">
-                  <p className="text-xs leading-relaxed text-[#A5A5AD]">{item.description}</p>
+                  <p className="text-xs leading-relaxed text-[#CBBBA6]">{item.description}</p>
                   <Link
                     href={`/contact?service=${encodeURIComponent("UGC Video Creation")}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF693D] hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#EEDEC5] hover:underline"
                   >
                     Request Sample
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -130,12 +130,12 @@ export default function UgcPage() {
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/15 bg-[#191A1F] p-4"
+            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/15 bg-[#160505] p-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#FF693D]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#EEDEC5]">
                   {activeVideo.category}
                 </p>
                 <h3 className="font-display text-lg font-bold text-white">{activeVideo.title}</h3>
