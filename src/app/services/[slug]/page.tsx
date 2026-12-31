@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SERVICES } from "@/data/vcm";
 import { ContactForm } from "@/components/ContactForm";
 import { ServiceVideoShowcase } from "@/components/ServiceVideoShowcase";
+import { ServiceImageShowcase } from "@/components/ServiceImageShowcase";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -99,6 +100,10 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      {service.showcaseImage && (
+        <ServiceImageShowcase {...service.showcaseImage} />
+      )}
 
       {service.showcaseVideo && (
         <ServiceVideoShowcase {...service.showcaseVideo} />

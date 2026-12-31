@@ -52,6 +52,15 @@ export interface ServiceItem {
     highlights: string[];
     badgeLabel: string;
   };
+  showcaseImage?: {
+    src: string;
+    alt: string;
+    eyebrow: string;
+    heading: string;
+    description: string;
+    badgeLabel: string;
+    ctaLabel: string;
+  };
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -75,6 +84,16 @@ export const SERVICES: ServiceItem[] = [
       "Systematic creative & audience testing cadence",
       "Landing page & funnel alignment to lower CPA",
     ],
+    showcaseImage: {
+      src: "/images/services/performance-marketing-overview.jpg",
+      alt: "Vibe Create Media Performance Marketing framework covering Meta & Google Ads Management, Conversion Tracking & Attribution, A/B Testing Framework, and Funnel Optimization",
+      eyebrow: "Framework Overview",
+      heading: "How Our Full-Funnel Paid Acquisition System Works.",
+      description:
+        "Meta & Google Ads management, conversion tracking, structured A/B testing, and funnel optimization—unified into one transparent revenue engine.",
+      badgeLabel: "VCM · Performance Marketing System",
+      ctaLabel: "Launch Your Campaign",
+    },
   },
   {
     slug: "branding-identity",
