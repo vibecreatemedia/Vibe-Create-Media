@@ -1,3 +1,4 @@
+import { IntroAnimation } from "@/components/IntroAnimation";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TrustedBrandsSection } from "@/components/home/TrustedBrandsSection";
 import { AboutSection } from "@/components/home/AboutSection";
@@ -15,6 +16,7 @@ import { ContactSection } from "@/components/home/ContactSection";
 export default function HomePage() {
   return (
     <>
+      <IntroAnimation />
       <HeroSection />
       <TrustedBrandsSection />
       <AboutSection />
