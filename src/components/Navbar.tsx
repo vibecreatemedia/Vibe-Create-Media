@@ -57,27 +57,30 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
-          {NAV_LINKS.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-sm font-medium transition-colors ${
-                  active ? "text-[#EEDEC5] underline decoration-[#490404] decoration-2 underline-offset-8" : "text-[#CBBBA6] hover:text-white"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="hidden lg:flex items-center gap-3 xl:gap-4 ml-auto">
+          <nav
+            aria-label="Primary Navigation"
+            className="flex items-center gap-3.5 xl:gap-5 rounded-full border border-[#C9A86A]/55 bg-[#0A0806]/75 px-4 xl:px-6 py-2.5 backdrop-blur-md shadow-[0_0_0_1px_rgba(201,168,106,0.08)] transition-colors hover:border-[#C9A86A]/80"
+          >
+            {NAV_LINKS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
+                    active ? "text-[#EEDEC5]" : "text-[#CBBBA6]/80 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 rounded-full border border-[#EEDEC5]/25 bg-[#490404] px-5 py-2.5 text-sm font-semibold text-[#EEDEC5] transition-all hover:bg-[#660909] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
+            className="group shrink-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#EEDEC5]/25 bg-[#490404] px-5 py-2.5 text-sm font-semibold text-[#EEDEC5] transition-all hover:bg-[#660909] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
           >
             Start a Project
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
