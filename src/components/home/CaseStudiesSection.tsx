@@ -81,16 +81,6 @@ export function CaseStudiesSection() {
                     {cs.client}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#492826]">{cs.summary}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {cs.deliverables.map((d) => (
-                      <span
-                        key={d}
-                        className="rounded-full border border-[#000000]/10 bg-white px-3 py-1 text-xs font-medium text-[#000000]"
-                      >
-                        {d}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
                 <div className="mt-7 pt-4 border-t border-[#000000]/10">

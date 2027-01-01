@@ -72,16 +72,6 @@ export default function CaseStudiesPage() {
                       {cs.client}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-[#492826]">{cs.summary}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {cs.deliverables.map((d) => (
-                        <span
-                          key={d}
-                          className="rounded-full bg-[#EEDEC5] px-3 py-1 text-xs font-medium text-[#000000]"
-                        >
-                          {d}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                   <div className="mt-7 border-t border-[#000000]/10 pt-4">
                     <Link
