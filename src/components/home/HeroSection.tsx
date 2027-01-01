@@ -94,12 +94,14 @@ export function HeroSection() {
                 Start Your Project
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
-              <Link
-                href="/case-studies"
+              <a
+                href="https://vcm-portfolio-fawn.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-full border border-white/18 bg-white/5 px-7 py-4 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10"
               >
                 Explore Our Work
-              </Link>
+              </a>
             </motion.div>
 
             <motion.div
