@@ -71,8 +71,8 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.08 }}
               className="mt-7 font-display text-4xl font-bold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.15rem]"
             >
-              WE TURN AMBITION INTO{" "}
-              <span className="text-[#EEDEC5]">DIGITAL GROWTH.</span>
+              YOUR BRAND DESERVES{" "}
+              <span className="text-[#EEDEC5]">MORE THAN AVERAGE.</span>
             </motion.h1>
 
             <motion.p
