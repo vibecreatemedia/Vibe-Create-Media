@@ -26,12 +26,43 @@ export const NAV_LINKS = [
   { label: "Careers", href: "/careers" },
 ];
 
-export const CLIENT_BRANDS = [
-  { name: "All Works Immigration", industry: "Immigration & Visa Consultancy", slug: "digital-marketing-campaign" },
-  { name: "Andaman Bliss", industry: "Travel & Hospitality", slug: "andaman-bliss" },
-  { name: "ThinklyGold", industry: "Gold Investment Platform", slug: "thinklygold" },
-  { name: "Room Hug", industry: "Hospitality & Stays", slug: "room-hug" },
-  { name: "Story Buzz", industry: "Content Studio & Media", slug: "story-buzz" },
+export interface ClientBrand {
+  name: string;
+  industry: string;
+  slug?: string;
+}
+
+export const CLIENT_BRANDS: ClientBrand[] = [
+  { name: "Mundada Interio", industry: "Furniture Manufacturing Retail Chain" },
+  { name: "Guruganesh Sarees", industry: "Premium Clothing Retail Chain" },
+  { name: "Water Science", industry: "Water Filter Solutions" },
+  { name: "Marg Books", industry: "Billing Software" },
+  { name: "Jenni.ai", industry: "AI Agent" },
+  { name: "Gugale Hospital", industry: "Multispeciality Healthcare Industry" },
+  { name: "Vision Hospital", industry: "Healthcare Industry" },
+  { name: "Planet Healthcare", industry: "Healthcare Industry" },
+  { name: "Come On Holidays", industry: "Travel Agency" },
+  { name: "TDS", industry: "Educational Institute" },
+  { name: "Andaman Bliss", industry: "Travel Agency", slug: "andaman-bliss" },
+  { name: "Thinkly Gold", industry: "Media News Agency", slug: "thinklygold" },
+  { name: "Story Buzz", industry: "Media News Agency", slug: "story-buzz" },
+  { name: "All Works Immigration", industry: "Study Abroad Institute" },
+  { name: "Grace Resillivia", industry: "Real Estate Project" },
+  { name: "Hustle Deck", industry: "Co-working Space" },
+  { name: "Just Start", industry: "Business Registration And Compliance Platform" },
+  { name: "Med-X Code", industry: "Educational Institute" },
+  { name: "Med-X Medical", industry: "Healthcare Industry" },
+  { name: "Grand Sarovar Portico", industry: "Hospitality and Restaurant in Latur" },
+  { name: "Jan-Seva Hospital Paithan", industry: "Healthcare" },
+  { name: "Latur Dental Clinic", industry: "Dental Healthcare" },
+  { name: "Joshi's Skin Clinic", industry: "Skin Healthcare" },
+  { name: "Patil Ape Showroom", industry: "Automotive Industry" },
+  { name: "Rudraksh Travel Latur", industry: "Travel Agency" },
+  { name: "Gadekar Developers", industry: "Real Estate" },
+  { name: "Ram-Krishna Residency", industry: "Real Estate" },
+  { name: "Alert Box", industry: "Fintech Application" },
+  { name: "Money Gram App", industry: "Fintech Application" },
+  { name: "Ketki Oil", industry: "FMCG" },
 ];
 
 export interface ServiceItem {
