@@ -43,9 +43,9 @@ export const CLIENT_BRANDS: ClientBrand[] = [
   { name: "Planet Healthcare", industry: "Healthcare Industry" },
   { name: "Come On Holidays", industry: "Travel Agency" },
   { name: "TDS", industry: "Educational Institute" },
-  { name: "Andaman Bliss", industry: "Travel Agency", slug: "andaman-bliss" },
-  { name: "Thinkly Gold", industry: "Media News Agency", slug: "thinklygold" },
-  { name: "Story Buzz", industry: "Media News Agency", slug: "story-buzz" },
+  { name: "Andaman Bliss", industry: "Travel Agency" },
+  { name: "Thinkly Gold", industry: "Media News Agency" },
+  { name: "Story Buzz", industry: "Media News Agency" },
   { name: "All Works Immigration", industry: "Study Abroad Institute" },
   { name: "Grace Resillivia", industry: "Real Estate Project" },
   { name: "Hustle Deck", industry: "Co-working Space" },
@@ -452,76 +452,94 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    slug: "andaman-bliss",
-    client: "Andaman Bliss",
-    industry: "Travel & Hospitality",
+    slug: "performance-marketing-campaign",
+    client: "Performance Marketing Campaign",
+    industry: "Performance Marketing",
     summary:
-      "Turning a paradise destination into a bookable brand with performance marketing and stunning visuals.",
+      "ROI-focused paid acquisition systems across Meta and Google Ads designed to convert ad spend into measurable leads and sales.",
     challenge:
-      "Travelers comparing dozens of tour operators needed an unmistakable reason to choose Andaman Bliss over generic aggregators.",
+      "Many businesses burn ad budgets on unmeasured boosts and generic creatives without clear attribution or structured testing.",
     approach:
-      "We combined visual destination storytelling with full-funnel performance campaigns and optimized booking touchpoints.",
+      "We build full-funnel paid campaigns backed by conversion tracking, systematic A/B creative testing, and landing page alignment to drive consistent, scalable results.",
     deliverables: [
-      "Performance Marketing",
-      "Visual Creative Direction",
-      "Social Media Storytelling",
-      "Booking Funnel Optimization",
-    ],
-    coverImage: "/images/ugc/ugc-cover-1.png",
-  },
-  {
-    slug: "thinklygold",
-    client: "ThinklyGold",
-    industry: "Fintech & Gold Investment",
-    summary:
-      "Building trust and driving inquiries for a premium gold investment platform through strategic content.",
-    challenge:
-      "Financial and gold investment products demand transparency, clarity, and credible education before users commit capital.",
-    approach:
-      "We developed trust-first content pillars, clear value communication, and structured inquiry flows designed for discerning investors.",
-    deliverables: [
-      "Content Marketing",
-      "Brand Messaging & Positioning",
-      "Digital Inquiry Funnels",
-      "Creative Assets",
+      "Meta & Google Ads Management",
+      "Conversion Tracking & Attribution",
+      "A/B Creative Testing",
+      "Funnel Optimization",
     ],
     coverImage: "/images/ugc/ugc-cover-2.jpg",
   },
   {
-    slug: "room-hug",
-    client: "Room Hug",
-    industry: "Hospitality & Stays",
+    slug: "website-development",
+    client: "Website Development",
+    industry: "Web & Digital Platforms",
     summary:
-      "From zero to fully booked—a hospitality brand's journey through performance marketing and social proof.",
+      "Fast, responsive, SEO-ready websites and high-converting landing pages engineered to turn visitors into customers.",
     challenge:
-      "Launching a hospitality brand from scratch requires rapid awareness, social proof, and direct booking momentum.",
+      "Outdated, slow, or cluttered websites leak hard-earned traffic and hurt brand credibility before a prospect ever reaches out.",
     approach:
-      "We deployed high-impact social creatives, local visibility systems, and conversion-driven paid campaigns focused on direct bookings.",
+      "We design and engineer modern, mobile-first websites with sharp visual hierarchy, fast load speeds, technical SEO foundations, and clear conversion journeys.",
     deliverables: [
-      "Performance Marketing",
-      "Social Proof & UGC",
-      "Social Media Marketing",
-      "Meta Ads Creatives",
+      "Conversion-Optimized UI/UX",
+      "Responsive Next.js Development",
+      "SEO Architecture",
+      "Speed & Performance Optimization",
+    ],
+    coverImage: "/images/ugc/ugc-cover-3.jpg",
+  },
+  {
+    slug: "automation",
+    client: "Automation",
+    industry: "AI & Workflow Automation",
+    summary:
+      "Automated 24/7 WhatsApp flows, CRM integrations, and intelligent lead-qualification pipelines that eliminate manual follow-ups.",
+    challenge:
+      "Slow lead responses and repetitive manual tasks cause warm inquiries to go cold and drain team bandwidth.",
+    approach:
+      "We architect reliable automation systems using WhatsApp automation, webhooks, APIs, and AI-assisted workflows to respond instantly and route qualified leads cleanly.",
+    deliverables: [
+      "WhatsApp Automation Flows",
+      "Lead Qualification & Routing",
+      "CRM & Webhook Integrations",
+      "AI Workflow Systems",
     ],
     coverImage: "/images/ugc/ugc-cover-4.jpg",
   },
   {
-    slug: "story-buzz",
-    client: "Story Buzz",
-    industry: "Content Studio & Media",
+    slug: "podcast-studios",
+    client: "Podcast Studios",
+    industry: "Audio & Video Production",
     summary:
-      "Amplifying a content studio's reach through UGC-first strategy and multi-platform growth systems.",
+      "End-to-end podcast studio production, multi-camera recording, sound engineering, and short-form social repurposing.",
     challenge:
-      "Standing out in a crowded media landscape requires consistent high-retention formats and disciplined distribution.",
+      "Founders and brands struggle to produce studio-grade conversations consistently and turn long-form recordings into daily social distribution.",
     approach:
-      "We engineered a UGC-first content engine and multi-platform distribution system built for repeatable audience growth.",
+      "We handle studio setup, lighting, multi-angle filming, crisp audio mixing, and bite-sized vertical clip edits tailored for YouTube, Instagram, and LinkedIn.",
     deliverables: [
-      "UGC Video Strategy",
-      "Video Editing & Production",
-      "Multi-Platform Distribution",
-      "Audience Growth Systems",
+      "Multi-Camera Studio Recording",
+      "Audio Mixing & Mastering",
+      "YouTube Episode Editing",
+      "Short-Form Reel Repurposing",
     ],
     coverImage: "/images/ugc/ugc-cover-1.png",
+  },
+  {
+    slug: "content-production",
+    client: "Content Production",
+    industry: "Creative & Media Production",
+    summary:
+      "Scroll-stopping reels, UGC videos, brand films, and campaign visuals crafted to earn attention and build lasting trust.",
+    challenge:
+      "Generic stock visuals and repetitive templates fail to stand out in crowded feeds where audiences decide in under a second.",
+    approach:
+      "We combine concept scripting, creator direction, crisp shooting, motion graphics, color grading, and sound design to ship cohesive, high-retention content.",
+    deliverables: [
+      "UGC & Reel Production",
+      "Brand Film Direction",
+      "Video Editing & Motion Graphics",
+      "Color Grading & Sound Design",
+    ],
+    coverImage: "/images/ugc/ugc-cover-2.jpg",
   },
 ];
 
