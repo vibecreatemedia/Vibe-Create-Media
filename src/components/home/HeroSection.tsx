@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Layers, Play, Sparkles, TrendingUp, Video, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { PortfolioTransition } from "@/components/PortfolioTransition";
+
+const PORTFOLIO_URL = "/portfolio";
 
 interface HeroVideo {
   src: string;
@@ -26,6 +29,7 @@ const HERO_VIDEOS = {
 
 export function HeroSection() {
   const [activeVideo, setActiveVideo] = useState<HeroVideo | null>(null);
+  const [openingPortfolio, setOpeningPortfolio] = useState(false);
 
   useEffect(() => {
     if (!activeVideo) return;
@@ -95,9 +99,14 @@ export function HeroSection() {
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <a
-                href="https://vcm-portfolio-fawn.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={PORTFOLIO_URL}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                  }
+                  e.preventDefault();
+                  setOpeningPortfolio(true);
+                }}
                 className="inline-flex items-center gap-2.5 rounded-full border border-white/18 bg-white/5 px-7 py-4 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10"
               >
                 Explore Our Work
@@ -320,6 +329,12 @@ export function HeroSection() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <PortfolioTransition
+        open={openingPortfolio}
+        url={PORTFOLIO_URL}
+        onCancel={() => setOpeningPortfolio(false)}
+      />
     </section>
   );
 }
