@@ -56,17 +56,6 @@ export default async function CaseStudyDetailPage({
                 {cs.client}
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-[#CBBBA6]">{cs.summary}</p>
-
-              <div className="mt-8 flex flex-wrap gap-2">
-                {cs.deliverables.map((d) => (
-                  <span
-                    key={d}
-                    className="rounded-full border border-white/15 bg-[#160505] px-3.5 py-1.5 text-xs font-medium text-white"
-                  >
-                    {d}
-                  </span>
-                ))}
-              </div>
             </div>
 
             <div className="lg:col-span-6">
