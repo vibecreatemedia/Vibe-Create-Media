@@ -51,8 +51,7 @@ const HERO_VIDEOS: HeroVideo[] = [
   },
   {
     id: "different-faces",
-    src: "/images/Videos/fifth one.mp4",
-    poster: "/images/ugc/ugc-cover-3.jpg",
+    src: "/images/Videos/hero-different-faces.mp4",
     label: "Local Business",
     title: "Different Faces",
     badgeIcon: "video",
