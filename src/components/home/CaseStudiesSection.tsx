@@ -14,7 +14,7 @@ export function CaseStudiesSection() {
               05 — Selected Work / Case Studies
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">
-              Featured client work.
+              Featured Work.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
