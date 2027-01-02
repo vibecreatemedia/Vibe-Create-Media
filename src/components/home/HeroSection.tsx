@@ -221,7 +221,7 @@ export function HeroSection() {
         fill
         priority
         sizes="100vw"
-        className="pointer-events-none object-cover object-center opacity-80 contrast-[1.12] brightness-[1.08] saturate-[1.18]"
+        className="pointer-events-none object-cover object-center opacity-70 contrast-[1.06] brightness-[1.04] saturate-[1.08]"
       />
       {/* Refined dark readability scrim + seamless bottom fade */}
       <div
@@ -229,7 +229,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.44) 48%, rgba(22,4,4,0.22) 100%), linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.04) 46%, rgba(0,0,0,0.88) 100%)",
+            "linear-gradient(90deg, rgba(0,0,0,0.83) 0%, rgba(0,0,0,0.53) 48%, rgba(20,4,4,0.32) 100%), linear-gradient(180deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.08) 46%, rgba(0,0,0,0.9) 100%)",
         }}
       />
 
