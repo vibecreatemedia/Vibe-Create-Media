@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, MapPin, Mic } from "lucide-react";
 import { SERVICES } from "@/data/vcm";
 import { ContactForm } from "@/components/ContactForm";
 import { ServiceVideoShowcase } from "@/components/ServiceVideoShowcase";
@@ -107,6 +107,78 @@ export default async function ServiceDetailPage({
 
       {service.showcaseVideo && (
         <ServiceVideoShowcase {...service.showcaseVideo} />
+      )}
+
+      {service.studios && service.studios.length > 0 && (
+        <section className="border-y border-white/10 bg-[#160505] py-20 text-white lg:py-24">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
+                Studio Locations
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Two dedicated podcast studios built for creators &amp; brands.
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-[#CBBBA6]">
+                Choose the location that works best for you—both equipped for studio-grade audio,
+                multi-camera video recording, and social clip production.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+              {service.studios.map((studio) => (
+                <article
+                  key={studio.id}
+                  id={studio.id}
+                  className="group flex flex-col justify-between rounded-2xl border border-[#EEDEC5]/15 bg-[#000000] p-8 transition-colors hover:border-[#EEDEC5]/55 sm:p-9"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EEDEC5]/25 bg-[#490404] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#EEDEC5]">
+                        {studio.badge}
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#EEDEC5]/15 bg-[#160505] text-[#EEDEC5]">
+                        <Mic className="h-5 w-5" />
+                      </span>
+                    </div>
+
+                    <h3 className="mt-6 font-display text-2xl font-bold text-white sm:text-3xl">
+                      {studio.name}
+                    </h3>
+
+                    <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-[#CBBBA6]">
+                      <MapPin className="h-3.5 w-3.5 text-[#EEDEC5]" />
+                      {studio.location}
+                    </p>
+
+                    <p className="mt-4 text-sm leading-relaxed text-[#EEDEC5]">
+                      {studio.description}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-sm text-[#CBBBA6]">
+                      {studio.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#EEDEC5]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 border-t border-white/10 pt-6">
+                    <a
+                      href="#service-inquiry"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#490404] px-6 py-3 text-sm font-semibold text-[#EEDEC5] transition hover:bg-[#660909] hover:text-white"
+                    >
+                      Book {studio.name}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
       )}
 
       <section id="service-inquiry" className="bg-[#EEDEC5] py-20 text-[#000000]">

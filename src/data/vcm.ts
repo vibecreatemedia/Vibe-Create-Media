@@ -92,28 +92,36 @@ export interface ServiceItem {
     ctaLabel: string;
     aspectClass?: string;
   };
+  studios?: {
+    id: string;
+    badge: string;
+    name: string;
+    location: string;
+    description: string;
+    highlights: string[];
+  }[];
 }
 
 export const SERVICES: ServiceItem[] = [
   {
-    slug: "performance-marketing",
+    slug: "digital-marketing",
     number: "01",
-    title: "Performance Marketing",
-    shortDesc: "ROI-positive campaigns that turn ad spend into revenue machines.",
+    title: "Digital Marketing",
+    shortDesc: "Full-funnel digital marketing systems that turn online attention into real business growth.",
     fullDesc:
-      "We architect full-funnel paid acquisition systems across Meta and Google Ads. Every rupee is tracked against pipeline and revenue—never vanity clicks or surface-level impressions.",
+      "We build integrated digital marketing campaigns combining social media, search visibility, content strategy, and paid media—designed around measurable revenue outcomes rather than vanity metrics.",
     deliverables: [
-      "Meta & Google Ads Management",
-      "Conversion Tracking & Attribution",
-      "A/B Testing Framework",
-      "Funnel Optimization",
+      "Full-Funnel Digital Strategy",
+      "Social Media Marketing & Management",
+      "Online Advertising Campaigns",
+      "Analytics & Performance Reporting",
     ],
-    timeline: "Results visible in 2–4 weeks. Scaling phase: 60–90 days.",
-    idealFor: "D2C brands, SaaS teams, and service businesses ready to scale predictable customer acquisition.",
+    timeline: "Strategy: 1–2 weeks. Ongoing monthly execution.",
+    idealFor: "Ambitious local, D2C, and B2B businesses ready to scale visibility and inbound inquiries.",
     outcomes: [
-      "Clear revenue attribution across every ad set",
-      "Systematic creative & audience testing cadence",
-      "Landing page & funnel alignment to lower CPA",
+      "Consistent multi-channel brand presence",
+      "Qualified lead generation aligned to sales goals",
+      "Transparent tracking across every marketing channel",
     ],
   },
   {
@@ -138,71 +146,50 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    slug: "ugc-video-creation",
+    slug: "performance-marketing",
     number: "03",
-    title: "UGC Video Creation",
-    shortDesc: "Scroll-stopping content that sells without looking like an ad.",
+    title: "Performance Marketing",
+    shortDesc: "ROI-positive campaigns that turn ad spend into revenue machines.",
     fullDesc:
-      "User-generated content outperforms traditional studio ads by up to 4x. We manage the entire pipeline from hook scripting and creator sourcing to production, editing, and multi-variant testing.",
+      "We architect full-funnel paid acquisition systems across Meta and Google Ads. Every rupee is tracked against pipeline and revenue—never vanity clicks or surface-level impressions.",
     deliverables: [
-      "UGC Strategy & Scripting",
-      "Creator Sourcing & Management",
-      "Video Production & Editing",
-      "A/B Variations",
+      "Meta & Google Ads Management",
+      "Conversion Tracking & Attribution",
+      "A/B Testing Framework",
+      "Funnel Optimization",
     ],
-    timeline: "First batch delivery: 7–10 days. Ongoing: weekly sprints.",
-    idealFor: "E-commerce, beauty, wellness, food, education, and local brands scaling paid social.",
+    timeline: "Results visible in 2–4 weeks. Scaling phase: 60–90 days.",
+    idealFor: "D2C brands, SaaS teams, and service businesses ready to scale predictable customer acquisition.",
     outcomes: [
-      "Native-feeling hooks engineered for thumb-stop rate",
-      "Multiple hook and CTA variations for paid testing",
-      "End-to-end creator coordination without operational overhead",
+      "Clear revenue attribution across every ad set",
+      "Systematic creative & audience testing cadence",
+      "Landing page & funnel alignment to lower CPA",
     ],
   },
   {
-    slug: "content-marketing",
+    slug: "gmb-seo-ai-optimization",
     number: "04",
-    title: "Content Marketing",
-    shortDesc: "Content that ranks, converts, and compounds over time.",
+    title: "GMB, SEO, & AI Optimization",
+    shortDesc: "Dominate local search, organic rankings, and AI-driven discovery engines.",
     fullDesc:
-      "Paid ads stop the moment you pause spend. Strategic content builds compounding organic authority, captures high-intent search demand, and nurtures buyers into inbound leads.",
+      "We combine Google Business Profile optimization, technical & content SEO, and AI search optimization so customers find your brand first—whether they search on Google, Maps, or modern AI assistants.",
     deliverables: [
-      "SEO Content Strategy",
-      "Blog & Article Writing",
-      "Content Calendar Management",
-      "Lead Magnet Creation",
+      "Google Business Profile (GMB) Optimization",
+      "Technical & On-Page SEO Architecture",
+      "AI Search & Generative Engine Optimization",
+      "Local Citations & Review Growth Workflows",
     ],
-    timeline: "SEO results: 3–6 months. Authority building: ongoing.",
-    idealFor: "B2B, SaaS, fintech, and high-consideration service brands building long-term organic equity.",
+    timeline: "GMB lift: 3–6 weeks. SEO & AI compounding: 3–6 months.",
+    idealFor: "Local businesses, clinics, hospitality brands, and service providers winning high-intent search.",
     outcomes: [
-      "Search-first editorial pillars mapped to buyer intent",
-      "Conversion-ready articles and lead magnets",
-      "Consistent publishing rhythm aligned with sales cycles",
-    ],
-  },
-  {
-    slug: "social-media-marketing",
-    number: "05",
-    title: "Social Media Marketing",
-    shortDesc: "Social presence that builds communities, not just followers.",
-    fullDesc:
-      "We replace random posting with platform-native storytelling, audience listening, and consistent publishing systems designed to build genuine brand affinity and inbound demand.",
-    deliverables: [
-      "Platform Strategy",
-      "Content Creation & Scheduling",
-      "Community Management",
-      "Social Listening",
-    ],
-    timeline: "Engagement lift: 2–4 weeks. Community growth: 60–90 days.",
-    idealFor: "Consumer brands, hospitality, creators, and modern service businesses.",
-    outcomes: [
-      "Platform-tailored formats across Instagram, LinkedIn, and YouTube",
-      "Active community engagement and brand voice consistency",
-      "Clear alignment between organic reach and business goals",
+      "Stronger local map-pack visibility and inbound calls",
+      "Search-ready content & structured data for organic authority",
+      "Higher discoverability across AI-powered answer engines",
     ],
   },
   {
     slug: "website-development",
-    number: "06",
+    number: "05",
     title: "Website Development",
     shortDesc: "Websites that convert visitors into customers, not just look pretty.",
     fullDesc:
@@ -235,87 +222,117 @@ export const SERVICES: ServiceItem[] = [
     },
   },
   {
-    slug: "business-development",
-    number: "07",
-    title: "Business Development",
-    shortDesc: "Strategic partnerships and growth channels you haven't thought of yet.",
+    slug: "automation",
+    number: "06",
+    title: "Automation",
+    shortDesc: "AI workflows, WhatsApp automation, and CRM integrations that run 24/7.",
     fullDesc:
-      "Growth isn't limited to ad platforms. We help ambitious founders identify untapped revenue channels, structure strategic partnerships, and enter new markets with confidence.",
+      "Never lose a warm lead to slow follow-ups or repetitive manual work. We engineer automated WhatsApp flows, CRM pipelines, webhook integrations, and AI-powered systems that qualify leads and streamline operations around the clock.",
     deliverables: [
-      "Growth Strategy",
-      "Partnership Development",
-      "Market Expansion",
-      "Revenue Channel Identification",
+      "WhatsApp Automation & 24/7 Lead Replies",
+      "AI Workflow & LLM Integrations",
+      "CRM, API & Webhook Connections",
+      "Automated Follow-up & Retention Sequences",
     ],
-    timeline: "Strategy: 2–3 weeks. Implementation: ongoing.",
-    idealFor: "Founders and leadership teams looking to unlock B2B partnerships and new distribution.",
-    outcomes: [
-      "Structured outbound and partnership playbooks",
-      "New revenue channel validation without bloated overhead",
-      "Commercial positioning tailored to decision-makers",
-    ],
-  },
-  {
-    slug: "video-editing-production",
-    number: "08",
-    title: "Video Editing & Production",
-    shortDesc: "Professional video content that commands attention in a skip-happy world.",
-    fullDesc:
-      "From pacing and motion graphics to color grading and sound design, we craft high-retention video assets for reels, YouTube, brand films, and performance campaigns.",
-    deliverables: [
-      "Professional Video Editing",
-      "Motion Graphics",
-      "Color Grading",
-      "Sound Design",
-    ],
-    timeline: "Single video: 3–5 days. Series: ongoing sprints.",
-    idealFor: "Brands, studios, and founders producing recurring video series or campaign launches.",
-    outcomes: [
-      "Crisp storytelling paced for modern retention",
-      "Cohesive motion typography and color treatment",
-      "Platform-ready exports in vertical and widescreen ratios",
-    ],
-  },
-  {
-    slug: "meta-ads-creatives",
-    number: "09",
-    title: "Meta Ads Creatives",
-    shortDesc: "Ad creatives that break through the noise and force clicks.",
-    fullDesc:
-      "On Meta, creative is the targeting. We combine behavioral hooks, sharp copywriting, and rapid A/B iteration to keep ad fatigue low and acquisition efficiency high.",
-    deliverables: [
-      "Creative Strategy",
-      "Ad Design & Copy",
-      "A/B Testing",
-      "Dynamic Creative Optimization",
-    ],
-    timeline: "Creative batch: 5–7 days. Optimization: ongoing.",
-    idealFor: "Performance teams needing a reliable creative engine to fuel scaling ad budgets.",
-    outcomes: [
-      "Scroll-stopping static, carousel, and motion ad concepts",
-      "Hypothesis-driven A/B creative testing sprints",
-      "Faster winner discovery to sustain scaling budgets",
-    ],
-  },
-  {
-    slug: "whatsapp-automation",
-    number: "10",
-    title: "WhatsApp Automation",
-    shortDesc: "Automated 24/7 lead capture, qualification, and customer support flows.",
-    fullDesc:
-      "Never lose a warm lead to slow follow-ups. We design and deploy automated 24/7 WhatsApp workflows that greet prospects, qualify intent, share catalogs or booking links, and route hot inquiries straight to your team.",
-    deliverables: [
-      "Automated Lead Qualification Flows",
-      "24/7 Instant Inquiry Responses",
-      "CRM & Webhook Integration",
-      "Broadcast & Retention Sequences",
-    ],
-    timeline: "Setup & launch: 5–7 days. Optimization: ongoing.",
-    idealFor: "Local businesses, D2C brands, hospitality, and service teams handling high inquiry volume.",
+    timeline: "Setup & launch: 5–10 days. Optimization: ongoing.",
+    idealFor: "Local businesses, D2C brands, hospitality, and teams handling high daily inquiry volume.",
     outcomes: [
       "Instant sub-5-second response time 24/7",
       "Higher lead-to-call conversion without manual chasing",
-      "Seamless handoff between automated triage and human closers",
+      "Connected systems eliminating repetitive manual handoffs",
+    ],
+  },
+  {
+    slug: "podcast-studios",
+    number: "07",
+    title: "Podcast Studios",
+    shortDesc: "Studio-grade podcast recording, multi-cam video production, and clip editing.",
+    fullDesc:
+      "Record broadcast-quality podcasts, founder interviews, and brand video series in our dedicated studio setups across Latur and Hadapsar—complete with acoustic treatment, lighting, multi-camera filming, and short-form social repurposing.",
+    deliverables: [
+      "Multi-Camera Video Podcast Recording",
+      "Studio Audio Capture & Mixing",
+      "Full Episode Editing & YouTube Packaging",
+      "Short-Form Reels & Clip Repurposing",
+    ],
+    timeline: "Studio booking: on-demand. Edited episodes: 3–5 days.",
+    idealFor: "Founders, educators, doctors, creators, and brands building authority through video podcasts.",
+    outcomes: [
+      "Crisp, studio-grade audio and cinema lighting",
+      "One recording session turned into weeks of social content",
+      "Effortless plug-and-play production across two locations",
+    ],
+    studios: [
+      {
+        id: "latur-podcast-studio",
+        badge: "Studio 01 · Latur",
+        name: "Latur Podcast Studio",
+        location: "Latur, Maharashtra",
+        description:
+          "Our dedicated flagship studio environment in Latur built for founders, local leaders, creators, and healthcare or education professionals recording interviews, reels, and YouTube episodes.",
+        highlights: [
+          "Acoustic-treated recording environment with studio lighting",
+          "Multi-camera framing tailored for YouTube and vertical reels",
+          "Professional microphones and clean audio mixing",
+          "Optional on-site direction, editing, and short-form clip packs",
+        ],
+      },
+      {
+        id: "hadapsar-podcast-studio",
+        badge: "Studio 02 · Hadapsar",
+        name: "Hadapsar Podcast Studio",
+        location: "Hadapsar, Pune",
+        description:
+          "Our dedicated studio space in Hadapsar built for startups, agencies, founders, and creators across Pune looking for clean, modern sets and hassle-free video podcast production.",
+        highlights: [
+          "Modern studio backdrop engineered for high-authority brand content",
+          "Multi-angle 4K camera setup with cinematic lighting control",
+          "Broadcast-quality microphones for solo and guest conversations",
+          "Turnkey post-production, thumbnails, and social distribution cuts",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "content-creation",
+    number: "08",
+    title: "Content Creation",
+    shortDesc: "Scroll-stopping reels, UGC videos, brand shoots, and performance creatives.",
+    fullDesc:
+      "We plan, script, shoot, and edit platform-native content built to stop the scroll and drive action. From high-retention short-form videos to graphic campaigns and ad creatives, every asset serves a clear brand goal.",
+    deliverables: [
+      "UGC & Short-Form Video Production",
+      "Creative Scripting & Hook Strategy",
+      "Video Editing, Motion Graphics & Color Grading",
+      "Social Graphics & Ad Creative Packs",
+    ],
+    timeline: "First batch delivery: 7–10 days. Ongoing: weekly sprints.",
+    idealFor: "Consumer brands, hospitality, startups, and founders scaling organic and paid social.",
+    outcomes: [
+      "Consistent studio-grade visual and video output",
+      "Platform-native storytelling built for retention & saves",
+      "Creative variations ready for testing across paid campaigns",
+    ],
+  },
+  {
+    slug: "offline-marketing",
+    number: "09",
+    title: "Offline Marketing",
+    shortDesc: "High-impact physical branding, events, print campaigns, and local activations.",
+    fullDesc:
+      "Real-world visibility strengthens digital trust. We design and coordinate offline marketing initiatives—from retail branding and print collateral to outdoor campaigns, events, and QR-bridged activations that connect footfall directly to your online funnel.",
+    deliverables: [
+      "Print Collateral & Promotional Campaigns",
+      "Outdoor, Retail & Event Branding",
+      "Local Market Activations & Launch Strategy",
+      "QR-to-Digital Tracking & VibeQR Integration",
+    ],
+    timeline: "Campaign design: 1–2 weeks. Execution by activation schedule.",
+    idealFor: "Showrooms, hospitals, real estate projects, restaurants, retail chains, and local launches.",
+    outcomes: [
+      "Cohesive offline-to-online brand consistency",
+      "Stronger local recall and showroom footfall",
+      "Trackable QR bridges turning physical reach into digital leads",
     ],
   },
 ];
