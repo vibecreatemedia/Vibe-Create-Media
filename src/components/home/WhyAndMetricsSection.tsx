@@ -1,5 +1,5 @@
-import { VERIFIED_HIGHLIGHTS, WHY_CHOOSE_US } from "@/data/vcm";
-import { CountUp, Reveal } from "@/components/Reveal";
+import { WHY_CHOOSE_US } from "@/data/vcm";
+import { Reveal } from "@/components/Reveal";
 
 export function WhyAndMetricsSection() {
   return (
@@ -36,32 +36,6 @@ export function WhyAndMetricsSection() {
               </Reveal>
             ))}
           </div>
-        </div>
-
-        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {VERIFIED_HIGHLIGHTS.map((stat, i) => (
-            <Reveal
-              key={stat.label}
-              delay={i * 0.07}
-              className="rounded-2xl border border-white/12 bg-[#000000] p-7"
-            >
-              <p className="font-display text-4xl font-bold text-[#EEDEC5] sm:text-5xl">
-                {"value" in stat && typeof stat.value === "number" ? (
-                  <CountUp
-                    target={stat.value}
-                    suffix={stat.suffix}
-                    decimals={stat.decimals ?? 0}
-                  />
-                ) : (
-                  stat.statement
-                )}
-              </p>
-              <h3 className="mt-3 font-display text-base font-semibold text-white">
-                {stat.label}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#CBBBA6]">{stat.caption}</p>
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>
