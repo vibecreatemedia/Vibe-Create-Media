@@ -266,6 +266,21 @@ h4,
   animation: vibey-mote-4 3.9s ease-in-out infinite;
 }
 
+@keyframes service-card-float {
+  0%,
+  100% {
+    transform: translate3d(0, 3px, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.03);
+  }
+}
+
+.service-card-float {
+  animation: service-card-float 6.2s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -280,7 +295,8 @@ h4,
   .vibey-mote-1,
   .vibey-mote-2,
   .vibey-mote-3,
-  .vibey-mote-4 {
+  .vibey-mote-4,
+  .service-card-float {
     animation: none !important;
   }
   .vcm-cursor-layer {

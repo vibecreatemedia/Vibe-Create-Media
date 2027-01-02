@@ -74,6 +74,8 @@ export interface ServiceItem {
   timeline: string;
   idealFor: string;
   outcomes: string[];
+  cardImage?: string;
+  cardImageAlt?: string;
   showcaseVideo?: {
     src: string;
     eyebrow: string;
@@ -124,6 +126,8 @@ export const SERVICES: ServiceItem[] = [
       "Qualified lead generation aligned to sales goals",
       "Transparent tracking across every marketing channel",
     ],
+    cardImage: "/images/services-3d/digital-marketing.webp",
+    cardImageAlt: "3D digital marketing analytics dashboard with charts and gold megaphone",
   },
   {
     slug: "branding-identity",
@@ -145,6 +149,8 @@ export const SERVICES: ServiceItem[] = [
       "Consistent typography, color, and messaging system",
       "Actionable brand guidelines for internal and agency teams",
     ],
+    cardImage: "/images/services-3d/branding-identity.webp",
+    cardImageAlt: "3D sculpted gold emblem surrounded by brand color swatches and grid sheet",
   },
   {
     slug: "performance-marketing",
@@ -166,6 +172,8 @@ export const SERVICES: ServiceItem[] = [
       "Systematic creative & audience testing cadence",
       "Landing page & funnel alignment to lower CPA",
     ],
+    cardImage: "/images/services-3d/performance-marketing.webp",
+    cardImageAlt: "3D glass conversion funnel with KPI bars and ascending gold growth arrow",
   },
   {
     slug: "gmb-seo-ai-optimization",
@@ -187,6 +195,8 @@ export const SERVICES: ServiceItem[] = [
       "Search-ready content & structured data for organic authority",
       "Higher discoverability across AI-powered answer engines",
     ],
+    cardImage: "/images/services-3d/gmb-seo-ai-optimization.webp",
+    cardImageAlt: "3D local search map card with burgundy location pin, gold stars, and lens",
   },
   {
     slug: "website-development",
@@ -208,6 +218,8 @@ export const SERVICES: ServiceItem[] = [
       "Clean semantic HTML, metadata, and technical SEO foundations",
       "Fast load times engineered for Core Web Vitals",
     ],
+    cardImage: "/images/services-3d/website-development.webp",
+    cardImageAlt: "3D floating responsive browser windows, mobile frame, and gold code brackets",
     showcaseVideo: {
       src: "/images/Videos/website-dev-ad.mp4",
       eyebrow: "Watch In Action",
@@ -242,6 +254,8 @@ export const SERVICES: ServiceItem[] = [
       "Higher lead-to-call conversion without manual chasing",
       "Connected systems eliminating repetitive manual handoffs",
     ],
+    cardImage: "/images/services-3d/automation.webp",
+    cardImageAlt: "3D floating smartphone with glass chat bubbles and gold workflow nodes",
   },
   {
     slug: "podcast-studios",
@@ -263,6 +277,8 @@ export const SERVICES: ServiceItem[] = [
       "One recording session turned into weeks of social content",
       "Effortless plug-and-play production across two locations",
     ],
+    cardImage: "/images/services-3d/podcast-studios.webp",
+    cardImageAlt: "3D gold condenser microphone, burgundy studio headphones, and sound wave rings",
     studios: [
       {
         id: "latur-podcast-studio",
@@ -315,6 +331,8 @@ export const SERVICES: ServiceItem[] = [
       "Platform-native storytelling built for retention & saves",
       "Creative variations ready for testing across paid campaigns",
     ],
+    cardImage: "/images/services-3d/content-creation.webp",
+    cardImageAlt: "3D cinema camera with softbox key light and floating glass video frames",
   },
   {
     slug: "offline-marketing",
@@ -336,6 +354,8 @@ export const SERVICES: ServiceItem[] = [
       "Stronger local recall and showroom footfall",
       "Trackable QR bridges turning physical reach into digital leads",
     ],
+    cardImage: "/images/services-3d/offline-marketing.webp",
+    cardImageAlt: "3D illuminated billboard plinth, spotlight tower, print cards, and QR tile",
   },
 ];
 
