@@ -659,21 +659,9 @@ export const WHY_CHOOSE_US = [
   },
   {
     number: "04",
-    title: "Data-Driven Decisions",
-    description:
-      "We test, measure, iterate, and scale. No gut feelings. No 'we've always done it this way.' Every decision is backed by data.",
-  },
-  {
-    number: "05",
     title: "Long-Term Partnerships",
     description:
       "Our 94% client retention rate isn't accidental. We build long-term partnerships, not short-term invoices. Your growth is our growth.",
-  },
-  {
-    number: "06",
-    title: "Speed of Execution",
-    description:
-      "While other agencies are scheduling meetings about meetings, we're already live and optimizing. Speed is a competitive advantage we take seriously.",
   },
 ];
 
