@@ -23,7 +23,7 @@ const HERO_VIDEOS: HeroVideo[] = [
     id: "ugc",
     src: "/images/Videos/hero-ugc-film.mp4",
     label: "Campaign Storytelling",
-    title: "UGC & Brand Films That Convert",
+    title: "Podcast Studio",
     badgeIcon: "video",
   },
   {
