@@ -7,7 +7,6 @@ import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { WhyAndMetricsSection } from "@/components/home/WhyAndMetricsSection";
 import { TeamSection } from "@/components/home/TeamSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { InsightsSection } from "@/components/home/InsightsSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { ContactSection } from "@/components/home/ContactSection";
 
@@ -23,7 +22,6 @@ export default function HomePage() {
       <WhyAndMetricsSection />
       <TeamSection />
       <TestimonialsSection />
-      <InsightsSection />
       <FaqSection />
       <ContactSection />
     </>
