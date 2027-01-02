@@ -1,10 +1,57 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/vcm";
 import { Reveal } from "@/components/Reveal";
+import { PortfolioLightbox, type LightboxItem } from "@/components/PortfolioLightbox";
 
 export function CaseStudiesSection() {
+  const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const { lightboxItems, imageIndexByKey } = useMemo(() => {
+    const items: LightboxItem[] = [];
+    const indexMap = new Map<string, number>();
+
+    CASE_STUDIES.forEach((cs) => {
+      if (cs.gallery && cs.gallery.length > 1) {
+        cs.gallery.forEach((img, gIdx) => {
+          const key = `${cs.slug}:${gIdx}`;
+          indexMap.set(key, items.length);
+          items.push({
+            src: img.src,
+            alt: img.alt,
+            title: cs.client,
+            category: cs.industry,
+            href: `/case-studies/${cs.slug}`,
+          });
+        });
+      } else {
+        const key = `${cs.slug}:cover`;
+        indexMap.set(key, items.length);
+        items.push({
+          src: cs.coverImage,
+          alt: `${cs.client} — ${cs.industry}`,
+          title: cs.client,
+          category: cs.industry,
+          href: `/case-studies/${cs.slug}`,
+        });
+      }
+    });
+
+    return { lightboxItems: items, imageIndexByKey: indexMap };
+  }, []);
+
+  const handleOpenImage = (key: string, trigger: HTMLButtonElement) => {
+    const idx = imageIndexByKey.get(key);
+    if (idx === undefined) return;
+    lastTriggerRef.current = trigger;
+    setActiveImageIndex(idx);
+  };
+
   return (
     <section id="case-studies" className="bg-white py-20 text-[#000000] lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -44,27 +91,42 @@ export function CaseStudiesSection() {
               >
                 {cs.gallery && cs.gallery.length > 1 ? (
                   <div className="grid h-full w-full grid-cols-3 gap-2.5 p-3">
-                    {cs.gallery.map((img) => (
-                      <div
-                        key={img.src}
-                        className="relative aspect-[4/5] w-full self-center overflow-hidden rounded-lg border border-white/10 bg-[#000000]"
-                      >
-                        <Image
-                          src={img.src}
-                          alt={img.alt}
-                          fill
-                          className="object-contain transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                    ))}
+                    {cs.gallery.map((img, gIdx) => {
+                      const key = `${cs.slug}:${gIdx}`;
+                      return (
+                        <button
+                          key={img.src}
+                          type="button"
+                          data-cursor="project"
+                          onClick={(event) => handleOpenImage(key, event.currentTarget)}
+                          aria-label={`Open full preview: ${img.alt}`}
+                          className="relative aspect-[4/5] w-full cursor-zoom-in self-center overflow-hidden rounded-lg border border-white/10 bg-[#000000] transition hover:border-[#EEDEC5]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
+                        >
+                          <Image
+                            src={img.src}
+                            alt={img.alt}
+                            fill
+                            className="object-contain transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
                 ) : (
-                  <Image
-                    src={cs.coverImage}
-                    alt={`${cs.client} — ${cs.industry}`}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <button
+                    type="button"
+                    data-cursor="project"
+                    onClick={(event) => handleOpenImage(`${cs.slug}:cover`, event.currentTarget)}
+                    aria-label={`Open full preview: ${cs.client} — ${cs.industry}`}
+                    className="relative block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EEDEC5]"
+                  >
+                    <Image
+                      src={cs.coverImage}
+                      alt={`${cs.client} — ${cs.industry}`}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </button>
                 )}
               </div>
 
@@ -97,6 +159,14 @@ export function CaseStudiesSection() {
           ))}
         </div>
       </div>
+
+      <PortfolioLightbox
+        items={lightboxItems}
+        activeIndex={activeImageIndex}
+        onClose={() => setActiveImageIndex(null)}
+        onChangeIndex={setActiveImageIndex}
+        returnFocusRef={lastTriggerRef}
+      />
     </section>
   );
 }
