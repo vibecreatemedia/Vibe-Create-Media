@@ -50,10 +50,10 @@ const HERO_VIDEOS: HeroVideo[] = [
     badgeIcon: "sparkles",
   },
   {
-    id: "different-faces",
+    id: "web-development",
     src: "/images/Videos/hero-different-faces.mp4",
     label: "Local Business",
-    title: "Different Faces",
+    title: "Web Development",
     badgeIcon: "video",
   },
 ];
