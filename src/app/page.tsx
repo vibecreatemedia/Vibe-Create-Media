@@ -4,7 +4,6 @@ import { TrustedBrandsSection } from "@/components/home/TrustedBrandsSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
-import { UgcLabSection } from "@/components/home/UgcLabSection";
 import { WhyAndMetricsSection } from "@/components/home/WhyAndMetricsSection";
 import { ProcessAndComparisonSection } from "@/components/home/ProcessAndComparisonSection";
 import { TeamSection } from "@/components/home/TeamSection";
@@ -22,7 +21,6 @@ export default function HomePage() {
       <AboutSection />
       <ServicesSection />
       <CaseStudiesSection />
-      <UgcLabSection />
       <WhyAndMetricsSection />
       <ProcessAndComparisonSection />
       <TeamSection />

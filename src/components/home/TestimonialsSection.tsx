@@ -8,7 +8,7 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-widest text-[#490404]">
-            10 — What They Say
+            09 — What They Say
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">
             Don&apos;t take our word for it. Take theirs.
