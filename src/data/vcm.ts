@@ -99,6 +99,7 @@ export interface ServiceItem {
     location: string;
     description: string;
     highlights: string[];
+    image?: string;
   }[];
 }
 
@@ -276,6 +277,7 @@ export const SERVICES: ServiceItem[] = [
           "Professional microphones and clean audio mixing",
           "Optional on-site direction, editing, and short-form clip packs",
         ],
+        image: "/images/studios/latur-podcast-studio.jpg",
       },
       {
         id: "hadapsar-podcast-studio",
@@ -589,7 +591,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "YouTube Episode Editing",
       "Short-Form Reel Repurposing",
     ],
-    coverImage: "/images/ugc/ugc-cover-1.png",
+    coverImage: "/images/studios/latur-podcast-studio.jpg",
   },
   {
     slug: "content-production",

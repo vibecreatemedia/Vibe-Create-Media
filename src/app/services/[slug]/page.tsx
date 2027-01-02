@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, MapPin, Mic } from "lucide-react";
@@ -154,6 +155,18 @@ export default async function ServiceDetailPage({
                     <p className="mt-4 text-sm leading-relaxed text-[#EEDEC5]">
                       {studio.description}
                     </p>
+
+                    {studio.image && (
+                      <div className="relative mt-6 aspect-[4/5] w-full overflow-hidden rounded-xl border border-[#EEDEC5]/15 bg-[#080B14]">
+                        <Image
+                          src={studio.image}
+                          alt={`${studio.name} — ${studio.location}`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 560px"
+                          className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    )}
 
                     <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-sm text-[#CBBBA6]">
                       {studio.highlights.map((item) => (
