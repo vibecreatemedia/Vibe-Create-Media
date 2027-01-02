@@ -73,13 +73,19 @@ export function CaseStudiesSection() {
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8">
-          {CASE_STUDIES.map((cs) => (
+          {CASE_STUDIES.map((cs, i) => {
+            const isReversed = i % 2 === 1;
+            return (
             <Reveal
               key={cs.slug}
               delay={0.05}
               className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-[#000000]/10 bg-[#EEDEC5] transition hover:border-[#490404]/50 md:grid-cols-12"
             >
-              <div className="relative min-h-[260px] overflow-hidden bg-[#160505] md:col-span-6 md:min-h-[340px]">
+              <div
+                className={`relative min-h-[260px] overflow-hidden bg-[#160505] md:col-span-6 md:min-h-[340px] ${
+                  isReversed ? "md:order-2" : "md:order-1"
+                }`}
+              >
                 {cs.gallery && cs.gallery.length > 1 ? (
                   <div className="grid h-full w-full grid-cols-3 gap-2.5 p-3">
                     {cs.gallery.map((img, gIdx) => (
@@ -120,7 +126,11 @@ export function CaseStudiesSection() {
                 )}
               </div>
 
-              <div className="flex flex-col justify-between p-7 sm:p-8 md:col-span-6">
+              <div
+                className={`flex flex-col justify-between p-7 sm:p-8 md:col-span-6 ${
+                  isReversed ? "md:order-1" : "md:order-2"
+                }`}
+              >
                 <div>
                   <span className="font-mono text-xs uppercase tracking-widest text-[#490404]">
                     {cs.industry}
@@ -142,7 +152,8 @@ export function CaseStudiesSection() {
                 </div>
               </div>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
 
