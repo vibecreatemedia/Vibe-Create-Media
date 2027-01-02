@@ -8,7 +8,7 @@ export function WhyAndMetricsSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
-              06 — Why Vibe Create Media
+              05 — Why Vibe Create Media
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
               Not another agency. A growth system with skin in the game.

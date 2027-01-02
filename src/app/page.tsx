@@ -1,7 +1,6 @@
 import { IntroAnimation } from "@/components/IntroAnimation";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TrustedBrandsSection } from "@/components/home/TrustedBrandsSection";
-import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { WhyAndMetricsSection } from "@/components/home/WhyAndMetricsSection";
@@ -18,7 +17,6 @@ export default function HomePage() {
       <IntroAnimation />
       <HeroSection />
       <TrustedBrandsSection />
-      <AboutSection />
       <ServicesSection />
       <CaseStudiesSection />
       <WhyAndMetricsSection />
