@@ -158,10 +158,11 @@ export function Footer() {
               </li>
               <li className="inline-flex items-start gap-2.5 text-[#CBBBA6]">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EEDEC5]" />
-                <div className="space-y-1.5 leading-relaxed">
-                  <p>{SITE.address}</p>
-                  <p>{SITE.regOfficeAddress}</p>
-                </div>
+                <span className="leading-relaxed">{SITE.address}</span>
+              </li>
+              <li className="inline-flex items-start gap-2.5 text-[#CBBBA6]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EEDEC5]" />
+                <span className="leading-relaxed">{SITE.regOfficeAddress}</span>
               </li>
             </ul>
           </div>
