@@ -5,7 +5,6 @@ import { ServicesSection } from "@/components/home/ServicesSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { WhyAndMetricsSection } from "@/components/home/WhyAndMetricsSection";
-import { ProcessAndComparisonSection } from "@/components/home/ProcessAndComparisonSection";
 import { TeamSection } from "@/components/home/TeamSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { InsightsSection } from "@/components/home/InsightsSection";
@@ -22,7 +21,6 @@ export default function HomePage() {
       <IndustriesSection />
       <CaseStudiesSection />
       <WhyAndMetricsSection />
-      <ProcessAndComparisonSection />
       <TeamSection />
       <TestimonialsSection />
       <InsightsSection />

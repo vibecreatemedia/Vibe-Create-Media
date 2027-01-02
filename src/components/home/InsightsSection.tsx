@@ -13,7 +13,7 @@ export function InsightsSection() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
-              10 — Insights &amp; Research
+              09 — Insights &amp; Research
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">
               Thinking that moves industries forward.
