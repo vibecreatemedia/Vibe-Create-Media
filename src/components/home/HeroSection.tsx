@@ -216,7 +216,7 @@ export function HeroSection() {
     <section className="relative overflow-hidden bg-[#000000] pt-28 pb-20 lg:pt-36 lg:pb-28">
       {/* Cinematic studio hero background image */}
       <Image
-        src="/images/hero-studio-bg.jpg"
+        src="/images/hero-cinema-bg.jpg"
         alt=""
         fill
         priority
