@@ -72,20 +72,14 @@ export function CaseStudiesSection() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
-          {CASE_STUDIES.map((cs, i) => (
+        <div className="mt-14 grid grid-cols-1 gap-8">
+          {CASE_STUDIES.map((cs) => (
             <Reveal
               key={cs.slug}
-              delay={(i % 2) * 0.08}
-              className={`group overflow-hidden rounded-2xl border border-[#000000]/10 bg-[#EEDEC5] transition hover:border-[#490404]/50 ${
-                i === 0 ? "md:col-span-2 grid md:grid-cols-12" : "flex flex-col"
-              }`}
+              delay={0.05}
+              className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-[#000000]/10 bg-[#EEDEC5] transition hover:border-[#490404]/50 md:grid-cols-12"
             >
-              <div
-                className={`relative overflow-hidden bg-[#160505] ${
-                  i === 0 ? "md:col-span-6 min-h-[260px] md:min-h-[340px]" : "aspect-[16/10]"
-                }`}
-              >
+              <div className="relative min-h-[260px] overflow-hidden bg-[#160505] md:col-span-6 md:min-h-[340px]">
                 {cs.gallery && cs.gallery.length > 1 ? (
                   <div className="grid h-full w-full grid-cols-3 gap-2.5 p-3">
                     {cs.gallery.map((img, gIdx) => (
@@ -107,28 +101,26 @@ export function CaseStudiesSection() {
                     ))}
                   </div>
                 ) : (
-                  <button
-                    type="button"
-                    data-cursor="project"
-                    onClick={(event) => handleOpenProjectImage(cs, 0, event.currentTarget)}
-                    aria-label={`Open full preview: ${cs.client} — ${cs.industry}`}
-                    className="relative block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EEDEC5]"
-                  >
-                    <Image
-                      src={cs.coverImage}
-                      alt={`${cs.client} — ${cs.industry}`}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </button>
+                  <div className="flex h-full min-h-[260px] w-full items-center justify-center p-3 md:min-h-[340px]">
+                    <button
+                      type="button"
+                      data-cursor="project"
+                      onClick={(event) => handleOpenProjectImage(cs, 0, event.currentTarget)}
+                      aria-label={`Open full preview: ${cs.client} — ${cs.industry}`}
+                      className="relative h-[280px] w-full cursor-zoom-in overflow-hidden rounded-lg border border-white/10 bg-[#000000] transition hover:border-[#EEDEC5]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5] md:h-[316px]"
+                    >
+                      <Image
+                        src={cs.coverImage}
+                        alt={`${cs.client} — ${cs.industry}`}
+                        fill
+                        className="object-contain transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </button>
+                  </div>
                 )}
               </div>
 
-              <div
-                className={`flex flex-col justify-between p-7 sm:p-8 ${
-                  i === 0 ? "md:col-span-6" : "flex-1"
-                }`}
-              >
+              <div className="flex flex-col justify-between p-7 sm:p-8 md:col-span-6">
                 <div>
                   <span className="font-mono text-xs uppercase tracking-widest text-[#490404]">
                     {cs.industry}
