@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { PointerEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play, Sparkles, Video, X } from "lucide-react";
@@ -213,12 +214,26 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#000000] pt-28 pb-20 lg:pt-36 lg:pb-28">
+      {/* Cinematic studio hero background image */}
+      <Image
+        src="/images/hero-studio-bg.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center opacity-60"
+      />
+      {/* Refined dark readability scrim + seamless bottom fade */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-44 right-0 h-[520px] w-[520px] rounded-full bg-[#490404]/45 blur-[150px]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.62) 48%, rgba(18,3,3,0.42) 100%), linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.92) 100%)",
+        }}
       />
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <motion.div
