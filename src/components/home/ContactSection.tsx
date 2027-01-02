@@ -46,7 +46,10 @@ export function ContactSection() {
               </a>
               <div className="flex items-start gap-3 text-[#CBBBA6]">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EEDEC5]" />
-                <span>{SITE.address}</span>
+                <div className="space-y-1.5 leading-relaxed">
+                  <p>{SITE.address}</p>
+                  <p>{SITE.regOfficeAddress}</p>
+                </div>
               </div>
             </div>
           </Reveal>

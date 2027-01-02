@@ -12,6 +12,7 @@ export const SITE = {
     "https://wa.me/917020906559?text=Hi%20Vibe%20Create%20Media%2C%20I%27d%20like%20to%20discuss%20a%20project.",
   address:
     "SK Towers, Second Floor, Opposite Kayamkhane Petrol Pump, Ambajogai Road, Latur, India",
+  regOfficeAddress: "Reg. Office: Reverview City, Lonikalbhor, Pune.",
   copyrightYear: "2026",
 };
 

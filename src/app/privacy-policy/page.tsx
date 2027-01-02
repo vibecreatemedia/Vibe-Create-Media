@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
               <a href={`mailto:${SITE.email}`} className="text-[#EEDEC5] hover:underline">
                 {SITE.email}
               </a>{" "}
-              or {SITE.address}.
+              or {SITE.address} / {SITE.regOfficeAddress}
             </p>
           </div>
         </div>
