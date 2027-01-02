@@ -15,7 +15,7 @@ export function FaqSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-widest text-[#490404]">
-              10 — Questions? Good.
+              11 — Questions? Good.
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
               Things people ask before they work with us.

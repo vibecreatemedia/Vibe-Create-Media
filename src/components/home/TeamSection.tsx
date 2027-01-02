@@ -8,7 +8,7 @@ export function TeamSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
-            07 — The People
+            08 — The People
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">
             The minds behind the momentum.

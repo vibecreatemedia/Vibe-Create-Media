@@ -2,6 +2,7 @@ import { IntroAnimation } from "@/components/IntroAnimation";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TrustedBrandsSection } from "@/components/home/TrustedBrandsSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
+import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { WhyAndMetricsSection } from "@/components/home/WhyAndMetricsSection";
 import { ProcessAndComparisonSection } from "@/components/home/ProcessAndComparisonSection";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <HeroSection />
       <TrustedBrandsSection />
       <ServicesSection />
+      <IndustriesSection />
       <CaseStudiesSection />
       <WhyAndMetricsSection />
       <ProcessAndComparisonSection />

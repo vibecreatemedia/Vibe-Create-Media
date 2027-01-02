@@ -337,6 +337,58 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
+export interface IndustryItem {
+  number: string;
+  title: string;
+  description: string;
+  icon: "heart" | "building" | "utensils" | "graduation" | "plane" | "package";
+}
+
+export const INDUSTRIES: IndustryItem[] = [
+  {
+    number: "01",
+    title: "Healthcare",
+    description:
+      "Patient-trust positioning, local GMB & SEO visibility, and inquiry-driven digital growth for hospitals, clinics, dental, and skin specialists.",
+    icon: "heart",
+  },
+  {
+    number: "02",
+    title: "Real Estate",
+    description:
+      "Project branding, performance lead campaigns, and automated WhatsApp follow-ups that turn ad inquiries into qualified site visits.",
+    icon: "building",
+  },
+  {
+    number: "03",
+    title: "Hospitality",
+    description:
+      "Visual storytelling, event promotions, social media presence, and direct-booking funnels for hotels, restaurants, and stays.",
+    icon: "utensils",
+  },
+  {
+    number: "04",
+    title: "Educational Institutes",
+    description:
+      "Admission campaigns, high-converting landing pages, and engaging reel content built to grow enrollments consistently.",
+    icon: "graduation",
+  },
+  {
+    number: "05",
+    title: "Travel Agencies",
+    description:
+      "Destination creatives, Meta & Google Ads acquisition, and streamlined inquiry pipelines for tour operators and travel brands.",
+    icon: "plane",
+  },
+  {
+    number: "06",
+    title: "FMCG",
+    description:
+      "Scroll-stopping product content, brand identity systems, and full-funnel digital and offline campaigns for fast-moving consumer goods.",
+    icon: "package",
+  },
+];
+
 export const ADDITIONAL_CAPABILITIES = [
   {
     title: "SEO & Search Growth",

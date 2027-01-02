@@ -10,7 +10,7 @@ export function ContactSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5 space-y-6">
             <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
-              11 — Let&apos;s Build Something Together
+              12 — Let&apos;s Build Something Together
             </p>
             <h2 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
               LET&apos;S BUILD SOMETHING THAT MOVES YOUR BUSINESS FORWARD.

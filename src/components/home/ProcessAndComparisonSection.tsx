@@ -7,7 +7,7 @@ export function ProcessAndComparisonSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-widest text-[#490404]">
-            06 — Our Process
+            07 — Our Process
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">
             How we turn ambition into momentum.
