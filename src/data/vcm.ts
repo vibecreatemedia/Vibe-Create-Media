@@ -817,42 +817,6 @@ export const TEAM: TeamMember[] = [
     bio: "Operational excellence meets creative vision. She ensures every project doesn't just launch—it lands.",
     image: "/images/team/ceo.png",
   },
-  {
-    name: "Prathviraj Jadhav",
-    role: "Growth Lead",
-    bio: "Turns ad spend into revenue machines. If he can't scale it, it probably doesn't exist.",
-    image: "/images/team/prathviraj.png",
-  },
-  {
-    name: "Ram Shingne",
-    role: "Designer",
-    bio: "Pixel-perfect obsessed. Every design he touches doesn't just look good—it converts.",
-    image: "/images/team/ram.png",
-  },
-  {
-    name: "Harish Lonkar",
-    role: "Videographer",
-    bio: "Frames stories that stop the scroll. His videos don't just get views—they get saved.",
-    image: "/images/team/harsh.png",
-  },
-  {
-    name: "Ritika",
-    role: "Social Media Manager",
-    bio: "She doesn't just manage feeds—she engineers virality. Every post has a purpose.",
-    image: "/images/team/ritika.png",
-  },
-  {
-    name: "Gajanan Bhakde",
-    role: "Full Stack & AI Automation Developer",
-    bio: "Builds scalable web applications and intelligent AI automation workflows that power modern digital growth systems.",
-    image: "/images/team/gajanan.jpg",
-  },
-  {
-    name: "Anisha Rubde",
-    role: "Web Developer",
-    bio: "Crafts fast, responsive web experiences with clean code and conversion-focused engineering.",
-    image: "/images/team/anisha.jpg",
-  },
 ];
 
 export const TESTIMONIALS = [
