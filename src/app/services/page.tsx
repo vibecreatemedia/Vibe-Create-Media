@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { ADDITIONAL_CAPABILITIES, SERVICES } from "@/data/vcm";
+import { SERVICES } from "@/data/vcm";
 import { ContactSection } from "@/components/home/ContactSection";
 
 export const metadata: Metadata = {
@@ -70,31 +70,6 @@ export default function ServicesPage() {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="mt-16 rounded-2xl border border-[#EEDEC5]/14 bg-[#000000] p-8 text-white sm:p-10">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
-              Additional Capabilities &amp; Automation
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-              Specialized tools &amp; local growth infrastructure
-            </h2>
-            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {ADDITIONAL_CAPABILITIES.map((cap) => (
-                <div
-                  key={cap.title}
-                  className="rounded-xl border border-[#EEDEC5]/14 bg-[#160505] p-5"
-                >
-                  <span className="inline-block rounded-full bg-[#490404] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#EEDEC5]">
-                    {cap.badge}
-                  </span>
-                  <h3 className="mt-3 font-display text-base font-bold text-white">{cap.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#CBBBA6]">
-                    {cap.description}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

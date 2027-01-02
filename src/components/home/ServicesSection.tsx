@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { ADDITIONAL_CAPABILITIES, SERVICES } from "@/data/vcm";
+import { SERVICES } from "@/data/vcm";
 import { Reveal } from "@/components/Reveal";
 
 export function ServicesSection() {
@@ -73,34 +73,6 @@ export function ServicesSection() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-12 rounded-2xl border border-white/12 bg-[#160505] p-6 sm:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[#EEDEC5]">
-                Specialized Growth Tools &amp; Local Dominance
-              </p>
-              <h3 className="mt-1 font-display text-xl font-bold text-white">
-                SEO, VibeQR, WhatsApp Automation &amp; Google Business Profile
-              </h3>
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:flex-1 lg:max-w-3xl">
-              {ADDITIONAL_CAPABILITIES.map((cap) => (
-                <div
-                  key={cap.title}
-                  className="rounded-xl border border-white/10 bg-[#000000] p-4"
-                >
-                  <span className="inline-block rounded-full bg-[#490404]/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#EEDEC5]">
-                    {cap.badge}
-                  </span>
-                  <p className="mt-2 font-display text-sm font-semibold text-white">
-                    {cap.title}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
