@@ -1,35 +1,83 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Layers, Play, Sparkles, TrendingUp, Video, X } from "lucide-react";
+import { PointerEvent, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Play, Sparkles, Video, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PortfolioTransition } from "@/components/PortfolioTransition";
 
 const PORTFOLIO_URL = "/portfolio";
 
 interface HeroVideo {
+  id: string;
   src: string;
+  poster?: string;
   label: string;
   title: string;
+  badgeIcon: "video" | "sparkles";
 }
 
-const HERO_VIDEOS = {
-  ugc: {
+const HERO_VIDEOS: HeroVideo[] = [
+  {
+    id: "ugc",
     src: "/images/Videos/hero-ugc-film.mp4",
     label: "Campaign Storytelling",
     title: "UGC & Brand Films That Convert",
+    badgeIcon: "video",
   },
-  social: {
+  {
+    id: "social",
     src: "/images/Videos/hero-social-campaign.mp4",
     label: "Social Campaigns",
     title: "Scroll-Stopping Creative",
+    badgeIcon: "sparkles",
   },
-} as const;
+  {
+    id: "mumbai-maya-nagari",
+    src: "/images/Videos/Recreate it.mp4",
+    poster: "/images/ugc/ugc-cover-1.png",
+    label: "Brand Story",
+    title: "Mumbai Maya Nagari",
+    badgeIcon: "video",
+  },
+  {
+    id: "hello-malik",
+    src: "/images/Videos/fourth one.mp4",
+    poster: "/images/ugc/ugc-cover-2.jpg",
+    label: "Behind The Scenes",
+    title: "Hello Malik",
+    badgeIcon: "sparkles",
+  },
+  {
+    id: "different-faces",
+    src: "/images/Videos/fifth one.mp4",
+    poster: "/images/ugc/ugc-cover-3.jpg",
+    label: "Local Business",
+    title: "Different Faces",
+    badgeIcon: "video",
+  },
+];
+
+const CARD_COUNT = HERO_VIDEOS.length;
+const BASE_ANGULAR_SPEED = 0.34; // radians/sec (~18.5s full seamless orbit)
 
 export function HeroSection() {
   const [activeVideo, setActiveVideo] = useState<HeroVideo | null>(null);
   const [openingPortfolio, setOpeningPortfolio] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const angleRef = useRef(0);
+  const speedRef = useRef(BASE_ANGULAR_SPEED);
+  const pausedRef = useRef(false);
+  const hoveredRef = useRef<number | null>(null);
+  const dragRef = useRef<{
+    active: boolean;
+    startX: number;
+    lastX: number;
+    moved: boolean;
+  }>({ active: false, startX: 0, lastX: 0, moved: false });
 
   useEffect(() => {
     if (!activeVideo) return;
@@ -44,6 +92,124 @@ export function HeroSection() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeVideo]);
+
+  useEffect(() => {
+    hoveredRef.current = hoveredIndex;
+  }, [hoveredIndex]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafId = 0;
+    let lastTime = 0;
+
+    const layoutCards = () => {
+      const stageWidth = stage.clientWidth || 560;
+      const isCompact = stageWidth < 460;
+      const rx = Math.min(stageWidth * 0.34, isCompact ? 112 : 192);
+      const ry = isCompact ? 16 : 26;
+      const rz = isCompact ? 76 : 135;
+
+      const angle = angleRef.current;
+
+      for (let i = 0; i < CARD_COUNT; i++) {
+        const card = cardRefs.current[i];
+        if (!card) continue;
+
+        const theta = angle + (i / CARD_COUNT) * Math.PI * 2;
+        const sinT = Math.sin(theta);
+        const cosT = Math.cos(theta);
+        const depth = (cosT + 1) / 2; // 1 = front, 0 = back
+
+        const isHovered = hoveredRef.current === i;
+        const x = sinT * rx;
+        const y = -cosT * ry;
+        const z = cosT * rz;
+        const rotateY = sinT * -26;
+        const baseScale = (isCompact ? 0.62 : 0.64) + depth * 0.4;
+        const scale = isHovered ? Math.max(baseScale + 0.06, 1.04) : baseScale;
+        const opacity = isHovered ? 1 : 0.34 + depth * 0.66;
+        const brightness = isHovered ? 1.06 : 0.56 + depth * 0.44;
+        const zIndex = isHovered ? 200 : Math.round(depth * 100);
+
+        card.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateY(${rotateY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.filter = `brightness(${brightness.toFixed(3)})`;
+        card.style.zIndex = String(zIndex);
+      }
+    };
+
+    const tick = (now: number) => {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(48, now - lastTime) / 1000;
+      lastTime = now;
+
+      const shouldPause =
+        motionQuery.matches || pausedRef.current || dragRef.current.active || activeVideo !== null;
+      const targetSpeed = shouldPause ? 0 : BASE_ANGULAR_SPEED;
+      speedRef.current += (targetSpeed - speedRef.current) * Math.min(1, dt * 5.5);
+
+      if (!motionQuery.matches) {
+        angleRef.current = (angleRef.current + speedRef.current * dt) % (Math.PI * 2);
+      }
+
+      layoutCards();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    layoutCards();
+    rafId = requestAnimationFrame(tick);
+
+    const onResize = () => layoutCards();
+    window.addEventListener("resize", onResize, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [activeVideo]);
+
+  const handlePointerEnter = () => {
+    pausedRef.current = true;
+  };
+
+  const handlePointerLeave = () => {
+    pausedRef.current = false;
+    setHoveredIndex(null);
+  };
+
+  const handleStagePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      lastX: e.clientX,
+      moved: false,
+    };
+  };
+
+  const handleStagePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    const deltaX = e.clientX - dragRef.current.lastX;
+    dragRef.current.lastX = e.clientX;
+    if (Math.abs(e.clientX - dragRef.current.startX) > 6) {
+      dragRef.current.moved = true;
+    }
+    angleRef.current = (angleRef.current + deltaX * 0.008) % (Math.PI * 2);
+  };
+
+  const handleStagePointerUp = () => {
+    dragRef.current.active = false;
+  };
+
+  const handleCardClick = (video: HeroVideo) => {
+    if (dragRef.current.moved) {
+      dragRef.current.moved = false;
+      return;
+    }
+    setActiveVideo(video);
+  };
 
   return (
     <section className="relative overflow-hidden bg-[#000000] pt-28 pb-20 lg:pt-36 lg:pb-28">
@@ -127,143 +293,88 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Creative Campaign Showcase Collage */}
+          {/* 3D Circular Orbit Carousel (5 Existing Video Cards) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.14 }}
             className="lg:col-span-6"
           >
-            <div className="relative grid grid-cols-12 gap-4">
-              {/* Primary Campaign Production Card */}
-              <div className="col-span-7 space-y-4">
-                <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/12 bg-[#160505]">
-                  <video
-                    src="/images/Videos/hero-ugc-film.mp4"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label="Vibe Create Media UGC & Brand Film Showcase"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/25 to-transparent" />
+            <div
+              ref={stageRef}
+              onPointerEnter={handlePointerEnter}
+              onPointerLeave={handlePointerLeave}
+              onPointerDown={handleStagePointerDown}
+              onPointerMove={handleStagePointerMove}
+              onPointerUp={handleStagePointerUp}
+              onPointerCancel={handleStagePointerUp}
+              aria-label="3D Video Showcase Orbit Carousel"
+              className="relative h-[430px] w-full touch-pan-y select-none sm:h-[490px] lg:h-[520px]"
+              style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
+            >
+              {HERO_VIDEOS.map((video, index) => {
+                const isHovered = hoveredIndex === index;
+                return (
+                  <button
+                    key={video.id}
+                    ref={(el) => {
+                      cardRefs.current[index] = el;
+                    }}
+                    type="button"
+                    data-cursor="video"
+                    onMouseEnter={() => setHoveredIndex(index)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    onFocus={() => {
+                      pausedRef.current = true;
+                      setHoveredIndex(index);
+                    }}
+                    onBlur={() => {
+                      pausedRef.current = false;
+                      setHoveredIndex(null);
+                    }}
+                    onClick={() => handleCardClick(video)}
+                    aria-label={`Play ${video.title} with sound`}
+                    className={`group absolute left-1/2 top-1/2 aspect-[4/5] w-[195px] overflow-hidden rounded-2xl border bg-[#160505] text-left shadow-2xl transition-[border-color,box-shadow] duration-300 will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5] sm:w-[235px] lg:w-[252px] ${
+                      isHovered
+                        ? "border-[#EEDEC5]/75 shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_24px_rgba(238,222,197,0.16)]"
+                        : "border-white/15"
+                    }`}
+                  >
+                    <video
+                      src={video.src}
+                      poster={video.poster}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={video.title}
+                      className="pointer-events-none h-full w-full object-cover"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/25 to-transparent" />
 
-                  <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#000000]/80 px-3 py-1 backdrop-blur-md">
-                    <Video className="h-3.5 w-3.5 text-[#EEDEC5]" />
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-white">
-                      Content Production
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-[#EEDEC5]">
-                        Campaign Storytelling
-                      </p>
-                      <p className="mt-1 font-display text-base font-bold text-white sm:text-lg">
-                        UGC &amp; Brand Films That Convert
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setActiveVideo(HERO_VIDEOS.ugc)}
-                      aria-label="Play UGC & Brand Film with sound"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#490404] text-white transition hover:scale-105 hover:bg-[#660909]"
-                    >
-                      <Play className="h-4 w-4 fill-current ml-0.5" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Creative Strategy Strip */}
-                <div className="rounded-2xl border border-white/12 bg-[#160505] p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#490404]/70 text-[#EEDEC5]">
-                        <TrendingUp className="h-4 w-4" />
+                    <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#000000]/78 px-2.5 py-1 backdrop-blur-md">
+                      {video.badgeIcon === "sparkles" ? (
+                        <Sparkles className="h-3 w-3 text-[#EEDEC5]" />
+                      ) : (
+                        <Video className="h-3 w-3 text-[#EEDEC5]" />
+                      )}
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-white">
+                        {video.label}
                       </span>
-                      <div>
-                        <p className="font-display text-sm font-bold text-white">
-                          Performance &amp; Strategy
-                        </p>
-                        <p className="text-[11px] text-[#CBBBA6]">
-                          Meta Ads · Funnels · Attribution
-                        </p>
-                      </div>
                     </div>
-                    <Link
-                      href="/services/performance-marketing"
-                      aria-label="Explore Performance Marketing"
-                      className="text-[#EEDEC5] hover:translate-x-0.5 transition-transform"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
 
-              {/* Secondary Stacked Campaign Tiles */}
-              <div className="col-span-5 flex flex-col gap-4 pt-6">
-                <div className="rounded-2xl border border-white/12 bg-[#160505] p-4">
-                  <div className="flex items-center gap-2 text-[#EEDEC5]">
-                    <Layers className="h-4 w-4" />
-                    <span className="font-mono text-[10px] uppercase tracking-widest">
-                      Brand Identity
-                    </span>
-                  </div>
-                  <p className="mt-2 font-display text-sm font-bold text-white leading-snug">
-                    Positioning &amp; Visual Systems
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#CBBBA6]">
-                    Built to command category authority.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveVideo(HERO_VIDEOS.social)}
-                  aria-label="Play Social Campaigns video with sound"
-                  className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/12 bg-[#160505] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEDEC5]"
-                >
-                  <video
-                    src={HERO_VIDEOS.social.src}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label="Social Media Campaign & Scroll-Stopping Creative video"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/90 via-transparent to-transparent" />
-                  <div className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#490404] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
-                      <Sparkles className="h-3 w-3" />
-                      Social Campaigns
-                    </span>
-                    <p className="mt-1.5 font-display text-sm font-bold text-white">
-                      Scroll-Stopping Creative
-                    </p>
-                  </div>
-                </button>
-
-                <Link
-                  href="/case-studies"
-                  className="group flex items-center justify-between rounded-2xl border border-white/12 bg-[#160505] px-4 py-3.5 transition hover:border-[#EEDEC5]/50"
-                >
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#CBBBA6]">
-                      Selected Work
-                    </p>
-                    <p className="font-display text-sm font-bold text-white group-hover:text-[#EEDEC5] transition-colors">
-                      5 Client Stories
-                    </p>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#EEDEC5]" />
-                </Link>
-              </div>
+                    <div className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                      <p className="font-display text-sm font-bold leading-snug text-white sm:text-base">
+                        {video.title}
+                      </p>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#490404] text-white transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#660909]">
+                        <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </motion.div>
         </div>
