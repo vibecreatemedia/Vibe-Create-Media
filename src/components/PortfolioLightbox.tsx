@@ -280,22 +280,24 @@ export function PortfolioLightbox({
                   </div>
                 )}
 
-                <div className="hidden items-center gap-1.5 lg:flex" aria-hidden="true">
-                  {items.map((item, idx) => (
-                    <button
-                      key={`${item.src}-${idx}`}
-                      type="button"
-                      tabIndex={-1}
-                      onClick={() => onChangeIndex(idx)}
-                      aria-label={`Jump to image ${idx + 1}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        idx === activeIndex
-                          ? "w-6 bg-[#EEDEC5]"
-                          : "w-1.5 bg-[#6A1616]/80 hover:bg-[#EEDEC5]/60"
-                      }`}
-                    />
-                  ))}
-                </div>
+                {items.length > 1 && (
+                  <div className="hidden items-center gap-1.5 lg:flex" aria-hidden="true">
+                    {items.map((item, idx) => (
+                      <button
+                        key={`${item.src}-${idx}`}
+                        type="button"
+                        tabIndex={-1}
+                        onClick={() => onChangeIndex(idx)}
+                        aria-label={`Jump to image ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          idx === activeIndex
+                            ? "w-6 bg-[#EEDEC5]"
+                            : "w-1.5 bg-[#6A1616]/80 hover:bg-[#EEDEC5]/60"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
 
                 <Link
                   href={currentItem.href}
